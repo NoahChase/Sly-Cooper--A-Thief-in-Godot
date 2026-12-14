@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddb3ah01yuhkn"
+path="res://.godot/imported/ksjsbwuil-glittering-clink-02-513920 - coin pickup.mp3-0b43b252278d39a074e4100a6c6de3ed.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/ksjsbwuil-glittering-clink-02-513920 - coin pickup.mp3"
+dest_files=["res://.godot/imported/ksjsbwuil-glittering-clink-02-513920 - coin pickup.mp3-0b43b252278d39a074e4100a6c6de3ed.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

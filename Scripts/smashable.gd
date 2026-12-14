@@ -6,6 +6,7 @@ signal spawn_drop
 @export var mesh_col : Array[CollisionShape3D] = []
 @export var particle = CPUParticles3D
 @export var coin_drop = Node3D
+@export var hp_container = Node3D
 
 @export var smashed = false
 @export var respawn_time = 10.0
@@ -25,6 +26,9 @@ func _on_respawn_timer_timeout() -> void:
 	for col in mesh_col:
 		col.disabled = false
 	
+	for box in hp_container.hurtboxes:
+			box.monitorable = true
+	
 	smashed = false
 
 func _on_smash() -> void:
@@ -36,6 +40,10 @@ func _on_smash() -> void:
 		
 		spawn_drop.emit()
 		$"Respawn Timer".start(respawn_time)
+		
+		for box in hp_container.hurtboxes:
+			box.monitorable = false
+		
 		
 		smashed = true
 		

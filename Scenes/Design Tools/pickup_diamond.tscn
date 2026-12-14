@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cg6oba802dquj" path="res://Scripts/pickup_coin.gd" id="1_e66mt"]
 [ext_resource type="PackedScene" uid="uid://dqa4dpqvaytbt" path="res://Assets/Models/Pickups/diamond.glb" id="1_x6eu2"]
 [ext_resource type="PackedScene" uid="uid://cv7padv4mp583" path="res://Assets/Models/Objects/pedestal.glb" id="3_e66mt"]
+[ext_resource type="AudioStream" uid="uid://bqfrr1ifgvgjt" path="res://Assets/Sounds/dragon-studio-ding-sfx-472366 - treasure pickup.mp3" id="4_treasure_sound"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3k73a"]
 
@@ -34,6 +35,10 @@ transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.5, 0
 target_position = Vector3(0, 1, 0)
 
 [node name="pedestal" parent="." unique_id=1650828778 instance=ExtResource("3_e66mt")]
+
+[node name="Pickup Sound" type="AudioStreamPlayer" parent="." unique_id=1047133177]
+stream = ExtResource("4_treasure_sound")
+volume_db = -10.0
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

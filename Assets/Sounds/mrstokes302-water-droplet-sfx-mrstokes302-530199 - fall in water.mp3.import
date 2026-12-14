@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dbqq0g5b8f3om"
+path="res://.godot/imported/mrstokes302-water-droplet-sfx-mrstokes302-530199 - fall in water.mp3-8edc219e831efb111e617e39f2fb5779.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/mrstokes302-water-droplet-sfx-mrstokes302-530199 - fall in water.mp3"
+dest_files=["res://.godot/imported/mrstokes302-water-droplet-sfx-mrstokes302-530199 - fall in water.mp3-8edc219e831efb111e617e39f2fb5779.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

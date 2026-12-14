@@ -11,4 +11,4 @@ disable_ambient_light = true
 disable_fog = true
 albedo_color = Color(0.4433331, 0.18999998, 0.95, 1)
 albedo_texture = ExtResource("1_res28")
-texture_filter = 5
+texture_filter = 0

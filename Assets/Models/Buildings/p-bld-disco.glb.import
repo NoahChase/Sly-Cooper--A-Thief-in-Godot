@@ -15,9 +15,13 @@ dest_files=["res://.godot/imported/p-bld-disco.glb-b30a6e2fcf61e471730e57257193f
 
 nodes/root_type=""
 nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
@@ -32,6 +36,163 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={}
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"balcony": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"balcony top": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"balcony.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"balocny top": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"roof": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.004": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.005": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.006": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.007": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.008": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.009": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.010": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.011": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"roof.012": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Roof.tres",
+"use_external/path": "uid://bjgvbcdijm5so"
+},
+"wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.004": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.005": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.006": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.007": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.008": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.009": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.010": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.011": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+},
+"wall.012": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Materials/Paris Wall.tres",
+"use_external/path": "uid://cqiaoxninm4yl"
+}
+}
+}
 gltf/naming_version=1
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

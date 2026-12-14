@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cni61khpmvx26" path="res://Scenes/UI/ui_mouse_controller.tscn" id="2_t6w0q"]
 [ext_resource type="AudioStream" uid="uid://yfearjp8uqa6" path="res://Assets/Music/Sly 2 Soundtrack - Museum.mp3" id="3_72sra"]
 [ext_resource type="Theme" uid="uid://hih0pywt4u2b" path="res://Assets/Fonts/Cartoon Font Theme.tres" id="3_jex3y"]
-[ext_resource type="PackedScene" uid="uid://b4e1xeqdaeuqp" path="res://Scenes/UI/controls_menu.tscn" id="5_k8um8"]
+[ext_resource type="PackedScene" uid="uid://dgtvxdjk1fosg" path="res://Scenes/UI/credits_menu.tscn" id="6_jex3y"]
 
 [node name="Control" type="Control" unique_id=740232342]
 layout_mode = 3
@@ -40,6 +40,7 @@ offset_right = 963.5
 offset_bottom = 540.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Start Button" type="Button" parent="." unique_id=1451791948]
@@ -63,7 +64,7 @@ focus_mode = 0
 theme = ExtResource("3_jex3y")
 text = "Start Game"
 
-[node name="Control Button" type="Button" parent="." unique_id=900295423]
+[node name="Quit Button" type="Button" parent="." unique_id=395388056]
 layout_mode = 0
 offset_left = -96.5
 offset_top = 181.0
@@ -73,9 +74,9 @@ focus_neighbor_top = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_mode = 0
 theme = ExtResource("3_jex3y")
-text = "Controls"
+text = "Quit"
 
-[node name="Quit Button" type="Button" parent="." unique_id=395388056]
+[node name="Credits Button" type="Button" parent="." unique_id=900295423]
 layout_mode = 0
 offset_left = -103.5
 offset_top = 302.0
@@ -85,7 +86,7 @@ focus_neighbor_top = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_mode = 0
 theme = ExtResource("3_jex3y")
-text = "Quit"
+text = "Credits"
 
 [node name="Loading Label" type="Label" parent="." unique_id=22700305]
 visible = false
@@ -105,18 +106,20 @@ theme = ExtResource("3_jex3y")
 text = "Loading"
 
 [node name="SlyCooperClassicTitleLogo" type="Sprite2D" parent="." unique_id=479422912]
-position = Vector2(0, -256)
-scale = Vector2(0.25, 0.25)
+position = Vector2(27.555542, -240.5)
+scale = Vector2(0.26435184, 0.26435184)
 texture = ExtResource("2_mjmdf")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=969397206]
 stream = ExtResource("3_72sra")
-volume_db = 15.0
+volume_db = 5.0
 autoplay = true
 
-[node name="ControlsMenu" parent="." unique_id=913535069 instance=ExtResource("5_k8um8")]
+[node name="CreditsMenu" parent="." unique_id=1455125250 instance=ExtResource("6_jex3y")]
+visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="Start Button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="Control Button" to="." method="_on_control_button_pressed"]
 [connection signal="pressed" from="Quit Button" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Credits Button" to="." method="_on_control_button_pressed"]
+[connection signal="resume_pressed" from="CreditsMenu" to="." method="_on_resume_button_pressed"]

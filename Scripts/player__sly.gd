@@ -57,6 +57,7 @@ enum target_type {point} #rope, pole, notch, hook, ledge, ledgegrab
 @export var camera: Camera3D
 @onready var sly_mesh = $"Body Mesh Container/SlyCooper_RigNoPhysics"
 @onready var temp_sly = $"Body Mesh Container/SlyCooper_Anims4"
+@onready var climb_mesh_rest_basis: Basis = temp_sly.basis
 @onready var true_player_rot = $"True Player Rotation"
 @onready var temptext = $RichTextLabel2
 @onready var hp_container = $"HP Container"
@@ -76,6 +77,7 @@ var coin = 0
 ## var
 var ledge_normal = Vector3()
 var target
+var mesh_aligned_to_pole := false
 var last_target
 var camera_T = float()
 var horizontal
@@ -115,6 +117,7 @@ var to_target_time_counter = 0
 
 func _ready() -> void:
 	UnlockableManager.unlockable_changed.connect(_on_unlockable_changed)
+	hp_container.damage_taken.connect(_on_hp_container_damage_taken)
 	
 	#Engine.time_scale = 2.25
 	rot_container.position = Vector3(0,0,0)
@@ -171,9 +174,9 @@ func _physics_process(delta: float) -> void:
 	
 ## States
 	state_handler(delta)
-	reposition_player_mesh()
+	#reposition_player_mesh()
 	if state == FLOOR:
-		temp_sly.position.z = lerp(temp_sly.position.z, 0.5, 0.15)
+		#temp_sly.position.z = lerp(temp_sly.position.z, 0.125, 0.15)
 		temp_sly.position.x = lerp(temp_sly.position.x, 0.0, 0.15)
 		#print("state = floor")
 		velocity += get_gravity() * delta * gravmult
@@ -389,17 +392,20 @@ func _physics_process(delta: float) -> void:
 			temp_sly.global_transform.origin.y = lerp(temp_sly.global_transform.origin.y, target.global_transform.origin.y - 0.5, 0.2)
 			
 			var pole = target.parent
-			temp_sly.torso_ik_target.global_transform.origin = pole.ik_mesh.global_transform.origin
-
-			var pole_basis = pole.ik_mesh.transform.basis
-			var forward = pole_basis.z.normalized()
-			var up = temp_sly.global_transform.basis.y
-			var right = up.cross(forward).normalized()
-			up = forward.cross(right).normalized()
+			#temp_sly.torso_ik_target.global_transform.origin = pole.ik_mesh.global_transform.origin
+#
+			#var pole_basis = pole.ik_mesh.transform.basis
+			#var forward = pole_basis.z.normalized()
+			#var up = temp_sly.global_transform.basis.y
+			#var right = up.cross(forward).normalized()
+			#up = forward.cross(right).normalized()
+			#
+			#var basis = Basis(right, up, forward)
+			#temp_sly.torso_ik_target.transform.basis = basis
 			
-			var basis = Basis(right, up, forward)
-			temp_sly.torso_ik_target.transform.basis = basis
-			
+			var ik_root := &"spine.002" if pole.align_climb_to_path else &"Bone.001"
+			if temp_sly.torso_ik.root_bone != ik_root:
+				temp_sly.torso_ik.root_bone = ik_root
 			temp_sly.torso_ik.active = true
 			#temp_sly.torso_ik2.active = true
 			
@@ -467,7 +473,7 @@ func _physics_process(delta: float) -> void:
 	
 	var h_vel = Vector3(velocity.x, 0, velocity.y).length()
 	var speed_factor = h_vel / SPEED / speed_mult
-	var lerp_speed = clamp(1 - speed_factor, 0.15, 0.75) * air_mult
+	var lerp_speed = clamp((1 - speed_factor) * 2.0, 0.2, 0.8) * air_mult
 	var left_stick_pressure_corrected
 	left_stick_pressure_corrected = joystick_input.length()
 	
@@ -476,18 +482,26 @@ func _physics_process(delta: float) -> void:
 	if can_move == false:
 		direction *= 0.0
 	if direction and state != ON_LEDGE and state != ON_TARGET:
+		var target_speed = SPEED * speed_mult
+		var d_velocity = velocity.move_toward(direction * target_speed, 1.0)
+		var f_velocity = velocity.move_toward((Vector3.FORWARD.rotated(Vector3.UP, rot_container.global_transform.basis.get_euler().y).normalized()) * target_speed, 1.0)
+		var v_lerp = Vector3(motion_tracker.velocity.x, 0, motion_tracker.velocity.z).length() / target_speed
+		v_lerp *= air_mult
+			
 		if state == AIR:
-			#lerp_speed = 0.5 * air_mult
+			v_lerp = 0.0 ## direction-based, tight air control
+		var lerp_velocity = lerp(d_velocity, f_velocity, v_lerp)
+		
+		if state == AIR:
 			left_stick_pressure_corrected = clamp(left_stick_pressure_corrected, 0.0,1.0)
 		else:
 			left_stick_pressure_corrected = clamp(left_stick_pressure_corrected, 0.25,1.0)
 			temp_sly.anim_tree.set("parameters/walk timescale/scale", left_stick_pressure_corrected)
-		var target_velocity = direction * SPEED * speed_mult
-		velocity.x = move_toward(velocity.x, target_velocity.x * left_stick_pressure_corrected, lerp_speed)
-		velocity.z = move_toward(velocity.z, target_velocity.z * left_stick_pressure_corrected, lerp_speed)
+		velocity.x = move_toward(velocity.x, lerp_velocity.x * left_stick_pressure_corrected, lerp_speed)
+		velocity.z = move_toward(velocity.z, lerp_velocity.z * left_stick_pressure_corrected, lerp_speed)
 	elif state != AIR and state != TO_TARGET:
-		velocity.x = lerp(velocity.x, 0.0, 0.25)
-		velocity.z = lerp(velocity.z, 0.0, 0.25)
+		velocity.x = lerp(velocity.x, 0.0, 0.125)
+		velocity.z = lerp(velocity.z, 0.0, 0.125)
 	else:
 		velocity.x = lerp(velocity.x, 0.0, 0.015 * (1-air_mult))
 		velocity.z = lerp(velocity.z, 0.0, 0.015 * (1-air_mult))
@@ -503,7 +517,8 @@ func _physics_process(delta: float) -> void:
 	# Adjust rotation smoothing based on player movement
 
 	var look_val = 0.125 * air_mult / speed_mult
-	true_player_rot.rotation.y = lerp_angle(true_player_rot.rotation.y, target_rotation_y, 0.15)
+	var approaching_pole: bool = state == TO_TARGET and target != null and target.is_in_group("pole")
+	true_player_rot.rotation.y = lerp_angle(true_player_rot.rotation.y, target_rotation_y, 0.125)
 	if can_ledge:
 		var dir = ledge_normal
 		dir.y = 0.0
@@ -511,7 +526,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if target == null or not target.is_in_group("LOCK PLAYER ROT"):
 			if global_rotation != Vector3(0,0,0):
-				global_rotation = lerp(global_rotation, Vector3(0,0,0), 0.25)
+				global_rotation = lerp(global_rotation, Vector3(0,0,0), 0.125)
 			#for rotating on point targets
 			#rot_container.rotation.y += angle_difference * look_val
 			if not rot_container.rotation.x == 0.0:
@@ -522,6 +537,11 @@ func _physics_process(delta: float) -> void:
 			#$"Look_At Rotation".global_rotation.y = target.global_rotation.y
 			rot_container.rotation.y = lerp_angle(rot_container.rotation.y, $"Look_At Rotation".rotation.y, 0.25 * lerp_speed)
 			rot_container.rotation.y += global_rotation.y * 0.5 #rotation correction factor (from transition off hook swing)
+		elif approaching_pole or (state == ON_TARGET and target.is_in_group("pole") and target.parent.align_climb_to_path):
+			var outward: Vector3 = target.global_position - target.get_parent_node_3d().global_position
+			var local_outward := global_basis.inverse() * outward
+			var pole_yaw := atan2(local_outward.x, local_outward.z)
+			rot_container.rotation.y = lerp_angle(rot_container.rotation.y, pole_yaw, 0.15)
 		elif target.is_in_group("LOCK PLAYER ROT") and state == TO_TARGET: #pole and hook look at point while moving to them
 			if not target.is_in_group("rope"):
 				var dis_to_target = global_transform.origin - target.global_transform.origin
@@ -549,7 +569,7 @@ func _physics_process(delta: float) -> void:
 				rotation.z = target.rotation.z
 		
 		# for rope correction (re align to proper rotation)
-		if rot_container.rotation.y != true_player_rot.rotation.y and state != ON_TARGET and can_ledge == false:
+		if rot_container.rotation.y != true_player_rot.rotation.y and state != ON_TARGET and not approaching_pole and can_ledge == false:
 			#crazy line keeps player from doing 360 if other rotation (like a rope) rotates the player instead of this player script
 			var angle_diff = fposmod(true_player_rot.rotation.y - rot_container.rotation.y + PI, TAU) - PI
 			rot_container.rotation.y += angle_diff * look_val
@@ -571,8 +591,9 @@ func _physics_process(delta: float) -> void:
 	for ray in floor_rays:
 		if ray.is_colliding():
 			colliding_count += 1
-			if ray.get_collider().is_in_group("SLIP"):
-				manual_slip = true
+			if ray.get_collider() != null:
+				if ray.get_collider().is_in_group("SLIP"):
+					manual_slip = true
 	if colliding_count == 0:
 		floor_grace_timer = 0.01
 		#state = AIR
@@ -614,6 +635,35 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	var attached_pole = target.parent if state == ON_TARGET and target != null and target.is_in_group("pole") else null
+	var align_mesh: bool = attached_pole != null and attached_pole.align_climb_to_path
+	if align_mesh:
+		var climb_basis: Basis = attached_pole.get_climb_basis(rot_container.global_basis.orthonormalized())
+		temp_sly.global_transform = Transform3D(
+			climb_basis * climb_mesh_rest_basis,
+			target.global_position - climb_basis.y * 0.5
+		)
+	elif mesh_aligned_to_pole:
+		temp_sly.basis = climb_mesh_rest_basis
+		temp_sly.position.x = 0.0
+		temp_sly.position.z = 0.0
+	mesh_aligned_to_pole = align_mesh
+
+	if attached_pole != null:
+		var torso_goal: Vector3 = attached_pole.ik_mesh.global_position
+		if align_mesh:
+			var skeleton: Skeleton3D = temp_sly.skeleton
+			var root_bone := skeleton.find_bone(temp_sly.torso_ik.root_bone)
+			var tip_bone := skeleton.find_bone(temp_sly.torso_ik.tip_bone)
+			var spine_root := skeleton.get_bone_global_pose(root_bone).origin
+			var spine_tip := skeleton.get_bone_global_pose(tip_bone).origin
+			var climb_direction := skeleton.to_local(torso_goal) - skeleton.to_local(target.global_position)
+			# Aim the upper spine along the curve at its animated reach.
+			if not climb_direction.is_zero_approx():
+				spine_tip = spine_root + climb_direction.normalized() * spine_root.distance_to(spine_tip)
+			torso_goal = skeleton.to_global(spine_tip)
+		temp_sly.torso_ik_target.global_position = torso_goal
+
 	$RichTextLabel.text = str("FPS: ", Engine.get_frames_per_second(), " | HP = ", hp_container.hp, "/", hp_container.maxHP, " | $ = ", Update.coins, " | Btl = ", Update.current_bottles, "/", Update.current_bottles_max)
 	# " , " | velocity = ", motion_tracker.velocity.length()
 	# , " | V = ", velocity.length()
@@ -635,12 +685,14 @@ func _input(event: InputEvent) -> void:
 		#if $"Jump Input Buffer".is_stopped():
 			#jump()
 	
-	if Input.is_action_just_pressed("square"):
-		if state == AIR or state == FLOOR:
-			temp_sly.anim_tree.set("parameters/Hit Transition/transition_request", "hit_floor")
-			temp_sly.anim_tree.set("parameters/Hit Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-			temp_sly.cane_hitbox.hit_timer.start(temp_sly.cane_hitbox.hit_time)
-			#temp_sly.cane_hitbox.active = true
+	if event.is_action_pressed("square") and BINOCUCOM == false:
+		if temp_sly.cane_hitbox.hit_timer.time_left <= 0.01:
+			if state == AIR or state == FLOOR:
+				temp_sly.anim_tree.set("parameters/Hit Transition/transition_request", "hit_floor")
+				temp_sly.anim_tree.set("parameters/Hit Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+				temp_sly.sound_hit_swoosh = true
+				temp_sly.cane_hitbox.hit_timer.start(temp_sly.cane_hitbox.hit_time)
+				#temp_sly.cane_hitbox.active = true
 
 	#if Input.is_action_just_pressed("circle") and not stunned:
 		#if state == AIR:
@@ -661,9 +713,9 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("R2"):
 		use_pow("R2")
 	
-	if Input.is_action_just_pressed("L3"):
+	if Input.is_action_just_pressed("R3") or Input.is_action_just_pressed("MMB"):
 		toggle_binocucom()
-	if Input.is_action_just_pressed("R3"):
+	if Input.is_action_just_pressed("L3"):
 		show_hud.emit(hp_container.hp)
 		show_pickups.emit()
 
@@ -698,6 +750,7 @@ func use_smoke_bomb():
 func use_mega_jump():
 	print("mega jump")
 	if state == FLOOR:
+		temp_sly.sound_jump = true
 		if sprinting:
 			velocity.y = 10
 		else:
@@ -759,6 +812,7 @@ func state_handler(delta):
 			stunned = false
 			was_on_floor = true
 			state = FLOOR
+			temp_sly.anim_tree.set("parameters/Floor Shot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	elif state == FLOOR:
 		if not is_on_floor():
 			# Only count coyote time if truly leaving floor (not on stairs or wall)
@@ -853,6 +907,7 @@ func jump():
 		if state == FLOOR:
 			temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_floor")
 			temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+			temp_sly.sound_jump = true
 			# if press shift on first jump, do extra velocity push in forward direction
 			velocity.y = JUMP_VELOCITY * jump_mult
 			jump_from_floor_anim = true
@@ -861,6 +916,7 @@ func jump():
 		elif state == ON_LEDGE:
 			temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_floor")
 			temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+			temp_sly.sound_jump = true
 			ledge_cooldown_timer = 0.2
 			state = AIR
 			jump_num = 0
@@ -876,6 +932,7 @@ func jump():
 				velocity.z += 4.0 * forward.z
 			temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_floor")
 			temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+			temp_sly.sound_jump = true
 			emit_signal("target_released", target)
 			target.unassign_player()
 			#target.player = null
@@ -900,6 +957,7 @@ func jump():
 			if close_to_floor == true:
 				temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_floor")
 				temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+				temp_sly.sound_jump = true
 				jump_from_floor_anim = true
 				# if press shift on first jump, do extra velocity push in forward direction
 				velocity.y = JUMP_VELOCITY * jump_mult
@@ -910,6 +968,7 @@ func jump():
 					if jump_when_hit_floor == false:
 						temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_air_forward")
 						temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+						temp_sly.sound_jump = true
 						air_mult = 1.0
 						var jump_value := jump_mult_curve.sample_baked(clamp(velocity.y, -8.0, 8.0))
 						velocity.y += jump_value
@@ -998,7 +1057,7 @@ func stair_detect(delta):
 		
 		if ray_v.is_colliding():
 			var v_col = ray_v.get_collider()
-			if not v_col.is_in_group("Player"):
+			if v_col != null and not v_col.is_in_group("Player"):
 				stair_vertical = ray_v.get_collision_point()
 		else:
 			can_stair = false
@@ -1126,6 +1185,7 @@ func apply_target(delta):
 			temp_sly.anim_tree.set("parameters/jump_state/transition_request", "jump_pole")
 			temp_sly.anim_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		target = best_target
+		temp_sly.sound_thief_jump = true
 		
 	
 
@@ -1188,11 +1248,11 @@ func target_jump():
 	velocity.y += jump_value
 	did_target_jump = true
 
-func reposition_player_mesh():
-	if state == ON_TARGET or state == TO_TARGET or state == ON_LEDGE:
-		$"Body Mesh Container/SlyCooper_Anims4".position.z = lerp($"Body Mesh Container/SlyCooper_Anims4".position.z, 0.0, 0.2)
-	else:
-		$"Body Mesh Container/SlyCooper_Anims4".position.z = lerp($"Body Mesh Container/SlyCooper_Anims4".position.z, 0.063, 0.2)
+#func reposition_player_mesh():
+	#if state == ON_TARGET or state == TO_TARGET or state == ON_LEDGE:
+		#$"Body Mesh Container/SlyCooper_Anims4".position.z = lerp($"Body Mesh Container/SlyCooper_Anims4".position.z, 0.0, 0.2)
+	#else:
+		#$"Body Mesh Container/SlyCooper_Anims4".position.z = lerp($"Body Mesh Container/SlyCooper_Anims4".position.z, 0.025, 0.2)
 
 func camera_smooth_follow(delta):
 	var cam_speed = 182.5
@@ -1331,6 +1391,9 @@ func set_col(bool):
 	else:
 		set_collision_layer_value(1, false)
 		set_collision_mask_value(1, false)
+
+func _on_hp_container_damage_taken() -> void:
+	temp_sly.sound_get_punched = true
 
 func _on_hp_container_health_is_zero() -> void:
 	print("Dead")

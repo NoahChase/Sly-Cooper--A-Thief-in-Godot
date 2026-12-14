@@ -12,6 +12,49 @@ extends Node3D
 @export var cane_pickpocket_hitbox = Area3D
 @onready var hips = $"metarig/Skeleton3D/Hips Center Attachment"
 
+@export var sound_jump: bool = false:
+		set(do_sound_jump):
+			sound_jump = do_sound_jump
+			if sound_jump == true:
+				$"SLY SOUNDS/Locomotion/JUMP".pitch_scale = randf_range(1.1, 1.6)
+				$"SLY SOUNDS/Locomotion/JUMP".play()
+				sound_jump = false
+@export var sound_step: bool = false:
+		set(do_sound_step):
+			sound_step = do_sound_step
+			if sound_step == true:
+				$"SLY SOUNDS/Locomotion/STEP".pitch_scale = randf_range(0.4, 1.2)
+				$"SLY SOUNDS/Locomotion/STEP".play()
+				sound_step = false
+@export var sound_thief_jump: bool = false:
+		set(do_sound_thief_jump):
+			sound_thief_jump = do_sound_thief_jump
+			if sound_thief_jump == true:
+				$"SLY SOUNDS/Locomotion/THIEF JUMP".pitch_scale = randf_range(0.6, 0.9)
+				$"SLY SOUNDS/Locomotion/THIEF JUMP".play()
+				sound_thief_jump = false
+@export var sound_punch: bool = false:
+		set(do_sound_punch):
+			sound_punch = do_sound_punch
+			if sound_punch == true:
+				$"SLY SOUNDS/Combat/PUNCH".pitch_scale = randf_range(0.6, 1.0)
+				$"SLY SOUNDS/Combat/PUNCH".play()
+				sound_punch = false
+@export var sound_hit_swoosh: bool = false:
+		set(do_sound_hit_swoosh):
+			sound_hit_swoosh = do_sound_hit_swoosh
+			if sound_hit_swoosh == true:
+				$"SLY SOUNDS/Combat/HIT SWOOSH".pitch_scale = randf_range(0.6, 0.9)
+				$"SLY SOUNDS/Combat/HIT SWOOSH".play()
+				sound_hit_swoosh = false
+@export var sound_get_punched: bool = false:
+		set(do_sound_get_punched):
+			sound_get_punched = do_sound_get_punched
+			if sound_get_punched == true:
+				$"SLY SOUNDS/Combat/GET PUNCHED".pitch_scale = randf_range(0.4, 1.0)
+				$"SLY SOUNDS/Combat/GET PUNCHED".play()
+				sound_get_punched = false
+
 @onready var torso_ik: SkeletonIK3D = $"metarig/Skeleton3D/TORSO IK"
 @onready var torso_ik2: SkeletonIK3D = $"metarig/Skeleton3D/TORSO IK2"
 @onready var torso_ik_target: Node3D = $"TORSO IK TARGET"
@@ -35,6 +78,15 @@ func _ready():
 	set_skin_color()
 
 func _physics_process(delta: float) -> void:
+	### Footsteps:
+	#$"metarig/Skeleton3D/Toe L Attachment/RayCast3D".global_transform.origin = $"metarig/Skeleton3D/Toe L Attachment".global_transform.origin
+	#$"metarig/Skeleton3D/Toe R Attachment/RayCast3D".global_transform.origin = $"metarig/Skeleton3D/Toe R Attachment".global_transform.origin
+	#var foot_rays = [$"metarig/Skeleton3D/Toe L Attachment/RayCast3D", $"metarig/Skeleton3D/Toe R Attachment/RayCast3D"]
+	#for ray in foot_rays:
+		#ray.force_raycast_update()
+		#if ray.is_colliding():
+			#sound_step = true
+	
 	if anim_tree.get("parameters/state/current_state") == "rope":
 		$metarig/Skeleton3D/FOOT_FRONT_IK.start() 
 		$"metarig/Skeleton3D/FOOT_FRONT_ HEEL_IK".start()
@@ -87,6 +139,9 @@ func _physics_process(delta: float) -> void:
 	$"metarig/Skeleton3D/FOOT_FRONT_ HEEL_IK".influence = foot_ik_blend
 	$metarig/Skeleton3D/FOOT_BACK_IK.influence = foot_ik_blend
 		
+
+func _on_cane_hitbox_hit_landed() -> void:
+	sound_punch = true
 
 func _on_unlockable_changed(id):
 	if id == "skin_silhouette":

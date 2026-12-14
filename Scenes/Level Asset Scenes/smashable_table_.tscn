@@ -192,11 +192,12 @@ shadow_mesh = SubResource("ArrayMesh_km2pv")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_na5a3"]
 points = PackedVector3Array(-0.0452216, 0.418004, -0.0393719, -0.0215003, 0.416912, -0.0439999, -0.0451231, 0.717456, -0.0811377, -0.0782028, 0.714599, -0.078128, -0.0612, 0.435565, -0.0434605, -0.0792273, 0.222571, -0.105555, -0.0570428, 0.219462, -0.102319, -0.00508851, 0.418004, -0.061717, -0.0251255, 0.714599, -0.107657, -0.032297, 0.800049, -0.148712, -0.0648448, 0.814753, -0.1166, -0.109293, 0.800049, -0.105896, -0.197538, 0.0256245, -0.268956, -0.0974714, 0.14191, -0.140024, -0.0763114, 0.136953, -0.136986, -0.0480784, 0.222571, -0.122875, 0.000684187, 0.435565, -0.0778725, -0.0662831, 0.834414, -0.209814, -0.118828, 0.0256245, -0.312737, -0.107854, 0.856512, -0.193942, -0.143279, 0.834414, -0.166997, -0.200592, 0.0409164, -0.295702, -0.178348, 0.0243642, -0.327133, -0.166803, 0.00151037, -0.306321, -0.150352, -0.00185048, -0.276877, -0.165542, 0.0137775, -0.259047, -0.148519, 0.019575, -0.232613, -0.120917, 0.0688115, -0.187213, -0.154469, 0.777363, -0.210353, -0.067741, 0.14191, -0.156549, -0.101274, 0.0581408, -0.190308, -0.0882509, 0.0688115, -0.205356, -0.0972153, 0.777363, -0.24221, -0.113016, 0.019575, -0.252346, -0.127202, 0.0137775, -0.28037, -0.139929, 0.0409164, -0.329432, -0.134019, 0.774423, -0.240989, -0.188101, 0.0488144, -0.314072, -0.179136, 0.0419246, -0.328524, -0.127576, 0.00688774, -0.23673, -0.162114, 0.0488144, -0.328496)
 
-[node name="Smashable_Table_" type="Node3D" unique_id=978579745 node_paths=PackedStringArray("mesh_ins", "mesh_col", "coin_drop")]
+[node name="Smashable_Table_" type="Node3D" unique_id=978579745 node_paths=PackedStringArray("mesh_ins", "mesh_col", "coin_drop", "hp_container")]
 script = ExtResource("1_7emac")
 mesh_ins = [NodePath("smashable_table_/TableParis/TableTop"), NodePath("smashable_table_/TableParis/LegSupport"), NodePath("smashable_table_/TableParis/leg_001"), NodePath("smashable_table_/TableParis/leg_002"), NodePath("smashable_table_/TableParis/leg_003")]
 mesh_col = [NodePath("smashable_table_/TableParis/TableTop/StaticBody3D/CollisionShape3D"), NodePath("smashable_table_/TableParis/leg_001/StaticBody3D/CollisionShape3D"), NodePath("smashable_table_/TableParis/leg_002/StaticBody3D/CollisionShape3D"), NodePath("smashable_table_/TableParis/leg_003/StaticBody3D/CollisionShape3D")]
 coin_drop = NodePath("drop_item_scene")
+hp_container = NodePath("HP Container")
 
 [node name="drop_item_scene" parent="." unique_id=1575225691 instance=ExtResource("2_e2280")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

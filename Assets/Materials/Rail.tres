@@ -1,10 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://co5obcf2r17t"]
 
 [resource]
-albedo_color = Color(0.45, 0.475, 0.5, 1)
-metallic = 0.1
-metallic_specular = 0.1
-roughness = 0.4
+albedo_color = Color(0.54, 0.572, 0.6, 1)
+metallic = 0.15
+metallic_specular = 0.15
+roughness = 0.3
 rim_enabled = true
 rim = 0.1
 rim_tint = 1.0

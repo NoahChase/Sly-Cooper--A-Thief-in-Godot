@@ -66,11 +66,12 @@ points = PackedVector3Array(-0.506613, 0.00242374, -0.422661, -0.525324, -0.0016
 [sub_resource type="BoxShape3D" id="BoxShape3D_lg40f"]
 size = Vector3(1, 2, 2)
 
-[node name="Smashable_Crate_1x1_" type="Node3D" unique_id=788803396 node_paths=PackedStringArray("mesh_ins", "mesh_col", "coin_drop")]
+[node name="Smashable_Crate_1x1_" type="Node3D" unique_id=788803396 node_paths=PackedStringArray("mesh_ins", "mesh_col", "coin_drop", "hp_container")]
 script = ExtResource("1_f5lja")
 mesh_ins = [NodePath("Crate_Short/Square Crate")]
 mesh_col = [NodePath("Crate_Short/Square Crate/StaticBody3D/CollisionShape3D")]
 coin_drop = NodePath("drop_item_scene")
+hp_container = NodePath("HP Container")
 
 [node name="Crate_Short" type="Node3D" parent="." unique_id=885583592]
 

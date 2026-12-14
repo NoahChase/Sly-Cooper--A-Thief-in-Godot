@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dewqp8ar8u40f"]
+
+[ext_resource type="PackedScene" uid="uid://2rs5jrs6ebie" path="res://Scenes/Particles/particles_thief.tscn" id="1_dxugs"]
+[ext_resource type="Texture2D" uid="uid://8a3c73pi1rsm" path="res://Assets/Textures/Icons/Sly_Bottle_Shard_1.png" id="2_8w30o"]
+[ext_resource type="Texture2D" uid="uid://ue1uv3ve3d57" path="res://Assets/Textures/Icons/Sly_Bottle_Shard_2.png" id="3_shard"]
+[ext_resource type="Texture2D" uid="uid://b6hdqe1oxeg8n" path="res://Assets/Textures/Icons/Sly_Bottle_Shard_3.png" id="4_shard"]
+[ext_resource type="Texture2D" uid="uid://c3bc4u8cxk1qi" path="res://Assets/Textures/Icons/Sly_Bottle_Shard_4.png" id="5_shard"]
+[ext_resource type="Texture2D" uid="uid://bdbsftsmdyx2l" path="res://Assets/Textures/Icons/Sly_Bottle_Shard_5.png" id="6_shard"]
+
+[sub_resource type="Shader" id="Shader_shard"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+
+uniform sampler2D shard_1 : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D shard_2 : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D shard_3 : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D shard_4 : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D shard_5 : source_color, filter_linear_mipmap, repeat_disable;
+
+varying flat int shard_index;
+
+void vertex() {
+	// The emitter assigns each particle a fixed random animation offset.
+	shard_index = min(int(INSTANCE_CUSTOM.z * 5.0), 4);
+	MODELVIEW_MATRIX = mat4(
+		vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0),
+		vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0),
+		vec4(0.0, 0.0, 1.0, 0.0),
+		VIEW_MATRIX * MODEL_MATRIX[3]
+	);
+}
+
+void fragment() {
+	vec4 shard;
+	switch (shard_index) {
+		case 0: shard = texture(shard_1, UV); break;
+		case 1: shard = texture(shard_2, UV); break;
+		case 2: shard = texture(shard_3, UV); break;
+		case 3: shard = texture(shard_4, UV); break;
+		default: shard = texture(shard_5, UV); break;
+	}
+	ALBEDO = shard.rgb * COLOR.rgb;
+	ALPHA = shard.a * COLOR.a * (1.0 - smoothstep(8.0, 20.0, length(VERTEX)));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shard"]
+render_priority = 0
+shader = SubResource("Shader_shard")
+shader_parameter/shard_1 = ExtResource("2_8w30o")
+shader_parameter/shard_2 = ExtResource("3_shard")
+shader_parameter/shard_3 = ExtResource("4_shard")
+shader_parameter/shard_4 = ExtResource("5_shard")
+shader_parameter/shard_5 = ExtResource("6_shard")
+
+[sub_resource type="QuadMesh" id="QuadMesh_7fbbm"]
+material = SubResource("ShaderMaterial_shard")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="Curve" id="Curve_vf51s"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.5), 3.73545, 3.73545, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(0.875, 0.5), -3.735, -3.735, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_va0ir"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Particle_Shard" unique_id=708591473 instance=ExtResource("1_dxugs")]
+emitting = false
+amount = 8
+lifetime = 1.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+randomness = 0.0
+mesh = SubResource("QuadMesh_7fbbm")
+particle_flag_align_y = true
+spread = 180.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+linear_accel_min = 0.5
+linear_accel_max = 1.0
+damping_min = 0.0
+damping_max = 0.0
+scale_amount_min = 0.5
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_vf51s")
+color = Color(1, 1, 1, 1)
+hue_variation_min = -0.1
+hue_variation_max = 0.1
+hue_variation_curve = SubResource("Curve_va0ir")
+anim_offset_max = 1.0

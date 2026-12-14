@@ -266,10 +266,6 @@ func _physics_process(delta):
 ## STATE MANAGER
 func state_manager():
 	if state != CHASE:
-		if not hp_container.damage_flash_timer.is_stopped():
-			$"Just Hit Flash Timer".start(4.0)
-			just_hit = true
-			state = HIT
 		if flashlight.player_detected:
 			target = flashlight.target
 			print("flashlight found target")
@@ -287,23 +283,26 @@ func state_manager():
 					$"Just Hit Flash Timer".start(4.0)
 					print("Chase triggered: player is sprinting on ground")
 					do_chase()
-		if state == HIT:
-			if hp_container.damage_flash_timer.is_stopped():
-				#flashlight.spotlight.visible = true
-				previous_position = null
-				if not target == null:
-					do_custom_direciton = false
-					print("hit and chasing")
-					do_chase()
-					return
-				else:
-					# rotate to look at previous position
-					# do a search animation: swivel the flashlight left to right, 180 spin, swivel flashlight left to right
-					do_custom_direciton = false
-					print("hit and idle")
-					do_idle()
-					return
-					
+	if state == HIT:
+		if hp_container.damage_flash_timer.is_stopped():
+			#flashlight.spotlight.visible = true
+			previous_position = null
+			if not target == null:
+				do_custom_direciton = false
+				print("hit and chasing")
+				do_chase()
+				return
+			else:
+				# rotate to look at previous position
+				# do a search animation: swivel the flashlight left to right, 180 spin, swivel flashlight left to right
+				do_custom_direciton = false
+				print("hit and idle")
+				do_idle()
+				return
+	elif not hp_container.damage_flash_timer.is_stopped():
+		just_hit = true
+		state = HIT
+		$"Just Hit Flash Timer".start(4.0)
 	#if Input.is_action_just_pressed("triangle"):
 		#stop_chase = true
 		
@@ -502,7 +501,7 @@ func state_execute():
 					if $"Point Timer".is_stopped():
 						state = IDLE_STILL
 						look_around.emit()
-						$"Point Timer".start(2.0)
+						$"Point Timer".start(1.9)
 			# target is path or point
 			if move_to_nav_point == false:
 				target = path_follow
@@ -886,6 +885,8 @@ func _on_just_hit_flash_timer_timeout() -> void:
 	just_hit = false
 
 func _on_hp_container_health_is_zero() -> void:
+	do_idle()
+	await get_tree().process_frame
 	queue_free()
 
 

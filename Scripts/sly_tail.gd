@@ -36,7 +36,7 @@ extends Node3D
 @onready var ik_2 = $"Ball Root/Ball_2/Node3D/ik_2"
 @onready var ik_2_end = $"Ball Root/Ball_2_end/Node3D/ik_2_end"
 
-@onready var og_lerp_val = 0.175 / 1.25
+@onready var og_lerp_val = 0.075
 @onready var bounce = 0.0
 # At the top of the script or in _ready
 var prev_tail_pos = Vector3()
@@ -83,11 +83,11 @@ func _physics_process(delta):
 	bounce = lerp(bounce, ((ball_1.global_position.y - ball_target.global_position.y) * 1.25) / bounce_lerp_val, bounce_lerp_val)
 	
 	var speed_compensation = 0.0
-	if tail_velocity > 4.0:
-		speed_compensation = 0.4
+	if player.state == player.AIR:
+		speed_compensation = 0.325
 	else:
-		speed_compensation = tail_velocity / 10
-	var lerp_val = og_lerp_val + (speed_compensation / 1.25)
+		speed_compensation = tail_velocity / 15
+	var lerp_val = og_lerp_val + speed_compensation
 	#print("lerp val = ", lerp_val)
 	
 	# Tail rotations using quaternion slerp

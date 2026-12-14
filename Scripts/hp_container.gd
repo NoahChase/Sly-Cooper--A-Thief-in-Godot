@@ -23,7 +23,6 @@ func _physics_process(delta: float) -> void:
 	if not invincible:
 		if hp <= 0:
 			health_is_zero.emit()
-			
 			# Stop further damage processing
 			can_take_damage = false
 			

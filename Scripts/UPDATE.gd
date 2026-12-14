@@ -1,5 +1,11 @@
 extends Node
 
+var collected_bottles: Dictionary[String, bool] = {}
+
+func bottle_key(bottle: Node) -> String:
+	var level := get_tree().current_scene
+	return "%s:%s" % [level.scene_file_path, level.get_path_to(bottle)]
+
 @onready var update_timer := Timer.new()
 
 var coins = 0

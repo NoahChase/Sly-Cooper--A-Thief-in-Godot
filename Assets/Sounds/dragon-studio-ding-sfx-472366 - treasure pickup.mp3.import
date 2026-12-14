@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqfrr1ifgvgjt"
+path="res://.godot/imported/dragon-studio-ding-sfx-472366 - treasure pickup.mp3-42a8dc9a2e3febe2fd278e477b33cea5.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/dragon-studio-ding-sfx-472366 - treasure pickup.mp3"
+dest_files=["res://.godot/imported/dragon-studio-ding-sfx-472366 - treasure pickup.mp3-42a8dc9a2e3febe2fd278e477b33cea5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

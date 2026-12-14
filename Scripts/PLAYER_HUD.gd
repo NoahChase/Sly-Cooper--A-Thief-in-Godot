@@ -6,10 +6,15 @@ extends Control
 @export var coin_icon: Sprite2D
 @export var bottle_icon: Sprite2D
 
+@onready var reload_scene_timer = $"Reload Scene Timer"
+
 func _physics_process(delta: float) -> void:
 	if Update.count == 4:
 		$"BOTTLE Label".text = str(Update.current_bottles, " / ", Update.current_bottles_max)
 		$"COIN Label".text = str(Update.coins)
+	#if reload_scene_timer.is_stopped() == false:
+		#if reload_scene_timer.time_left <= 0.1:
+			#get_tree().reload_current_scene()
 
 func update_hp_progress_value(value):
 	hp_progress.value = value
@@ -29,3 +34,10 @@ func show_binocucom_anim():
 func hide_binocucom_anim():
 	if not $"AnimationPlayer BINOCUCOM".current_animation == "hide binocucom":
 		$"AnimationPlayer BINOCUCOM".queue("hide binocucom")
+
+func reload_scene():
+	pass
+	#$"AnimationPlayer RELOAD SCENE".play("fade to black")
+	#if reload_scene_timer.is_stopped() == false:
+		#reload_scene_timer.start(1.0)
+	

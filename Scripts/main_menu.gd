@@ -6,12 +6,22 @@ func _ready():
 
 func close_menu_buttons() -> void:
 	$"Start Button".visible = false
-	$"Control Button".visible = false
+	$"Credits Button".visible = false
 	$"Quit Button".visible = false
 
-func open_control_menu() -> void:
-	$ControlsMenu.visible = true
-	$ControlsMenu.process_mode = Node.PROCESS_MODE_ALWAYS
+func opem_menu_buttons() -> void:
+	$SlyCooperClassicTitleLogo.visible = true
+	$"Start Button".visible = true
+	$"Credits Button".visible = true
+	$"Quit Button".visible = true
+
+func close_credits_menu() -> void:
+	$CreditsMenu.visible = false
+	$CreditsMenu.process_mode = Node.PROCESS_MODE_DISABLED
+
+func open_credits_menu() -> void:
+	$CreditsMenu.visible = true
+	$CreditsMenu.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _on_start_button_pressed() -> void:
 	# Make mouse visible and confine to screen
@@ -31,3 +41,11 @@ func _on_quit_button_pressed() -> void:
 
 func _on_control_button_pressed() -> void:
 	close_menu_buttons()
+	open_credits_menu()
+	$SlyCooperClassicTitleLogo.visible = false
+
+
+func _on_resume_button_pressed() -> void:
+	opem_menu_buttons()
+	close_credits_menu()
+	

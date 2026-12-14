@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bahd8fglbsqkx" path="res://Scripts/gun.gd" id="1_op1r2"]
 [ext_resource type="PackedScene" uid="uid://p0gyuhqkx2lp" path="res://Scenes/Design Tools/projectile.tscn" id="2_oav6y"]
+[ext_resource type="AudioStream" uid="uid://dbfjggjivlmci" path="res://Assets/Sounds/freesound_community-086409_retro-gun-shot-81545-carmelita.mp3" id="3_sp6o2"]
 
 [sub_resource type="Animation" id="Animation_oav6y"]
 resource_name = "no reset"
@@ -43,3 +44,8 @@ libraries/ = SubResource("AnimationLibrary_2y70f")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.125)
 material_override = SubResource("StandardMaterial3D_op1r2")
 mesh = SubResource("BoxMesh_op1r2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1602639128]
+
+[node name="Gunshot" type="AudioStreamPlayer3D" parent="." unique_id=1008032156]
+stream = ExtResource("3_sp6o2")

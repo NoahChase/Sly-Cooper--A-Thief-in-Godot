@@ -1,4 +1,7 @@
 extends Area3D
+
+signal hit_landed
+
 @export var setup_note := "Connect area_entered & area_exited signals to the hitbox to make it work!"
 @export var damage = 1
 @export var hit_time = 0.5 #default was 0.3, change back if needed for some reason
@@ -34,6 +37,7 @@ func _on_area_entered(area: Area3D) -> void:
 		area.damage = damage
 		area.is_hit = true
 		hit_timer.start(0.01)
+		hit_landed.emit()
 		
 		# Knockback
 		if do_kb and area.get_parent().get_kb:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dwxar5ujie5go"]
+[gd_scene format=3 uid="uid://dwxar5ujie5go"]
 
 [ext_resource type="Material" uid="uid://cpil27pu4pgwy" path="res://Assets/Materials/pebblestone.tres" id="1_dur6b"]
 [ext_resource type="PackedScene" uid="uid://c70l3ebt3x47f" path="res://Scenes/Character/player__sly.tscn" id="2_xiv4v"]
@@ -127,105 +127,105 @@ disable_ambient_light = true
 disable_fog = true
 albedo_color = Color(1, 0, 0, 0.392157)
 
-[node name="Development Test Room" type="Node3D"]
+[node name="Development Test Room" type="Node3D" unique_id=70762680]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=616945721]
 environment = SubResource("Environment_dur6b")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=700328427]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
 shadow_enabled = true
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 25.0
 
-[node name="Player_Sly" parent="." node_paths=PackedStringArray("camera_parent") instance=ExtResource("2_xiv4v")]
+[node name="Player_Sly" parent="." unique_id=1741536683 node_paths=PackedStringArray("camera_parent") instance=ExtResource("2_xiv4v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 camera_parent = NodePath("../Camera Parent")
 
-[node name="Camera Parent" parent="." node_paths=PackedStringArray("camera_player") instance=ExtResource("3_fnvxh")]
+[node name="Camera Parent" parent="." unique_id=976280567 node_paths=PackedStringArray("camera_player") instance=ExtResource("3_fnvxh")]
 camera_player = NodePath("../Player_Sly")
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=510634228]
 mesh = SubResource("PlaneMesh_d1tbq")
 surface_material_override/0 = ExtResource("1_dur6b")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1873523428]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1670310517]
 shape = SubResource("ConcavePolygonShape3D_dur6b")
 
-[node name="Platform Blocks" type="Node3D" parent="."]
+[node name="Platform Blocks" type="Node3D" parent="." unique_id=709931832]
 
-[node name="Cube x2 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Cube x2 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=323275418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_xiv4v")
 surface_material_override/0 = SubResource("StandardMaterial3D_fnvxh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube x2 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube x2 _" unique_id=451885701]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube x2 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube x2 _/StaticBody3D" unique_id=773707211]
 shape = SubResource("ConcavePolygonShape3D_020x7")
 
-[node name="Cube x3 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Cube x3 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=587761477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.5)
 mesh = SubResource("BoxMesh_fnvxh")
 surface_material_override/0 = SubResource("StandardMaterial3D_dpsyv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube x3 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube x3 _" unique_id=1177415451]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube x3 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube x3 _/StaticBody3D" unique_id=1916287520]
 shape = SubResource("ConcavePolygonShape3D_2o4d8")
 
-[node name="Cube 4 x 2 x 4 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Cube 4 x 2 x 4 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=1851387526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
 mesh = SubResource("BoxMesh_dur6b")
 surface_material_override/0 = SubResource("StandardMaterial3D_fnvxh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube 4 x 2 x 4 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube 4 x 2 x 4 _" unique_id=353437675]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube 4 x 2 x 4 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube 4 x 2 x 4 _/StaticBody3D" unique_id=1645354797]
 shape = SubResource("ConcavePolygonShape3D_fnvxh")
 
-[node name="Cube 6 x 3 x 6 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Cube 6 x 3 x 6 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=1578725012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -17)
 mesh = SubResource("BoxMesh_d1tbq")
 surface_material_override/0 = SubResource("StandardMaterial3D_dpsyv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube 6 x 3 x 6 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Cube 6 x 3 x 6 _" unique_id=1509211811]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube 6 x 3 x 6 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Cube 6 x 3 x 6 _/StaticBody3D" unique_id=217820058]
 shape = SubResource("ConcavePolygonShape3D_dpsyv")
 
-[node name="Prism 4 x 3 x 6 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Prism 4 x 3 x 6 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=2129863714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -31)
 mesh = SubResource("PrismMesh_xiv4v")
 surface_material_override/0 = SubResource("StandardMaterial3D_dpsyv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Prism 4 x 3 x 6 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Prism 4 x 3 x 6 _" unique_id=2088610985]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Prism 4 x 3 x 6 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Prism 4 x 3 x 6 _/StaticBody3D" unique_id=1021532568]
 shape = SubResource("ConcavePolygonShape3D_d1tbq")
 
-[node name="Prism 2 x 4 _" type="MeshInstance3D" parent="Platform Blocks"]
+[node name="Prism 2 x 4 _" type="MeshInstance3D" parent="Platform Blocks" unique_id=1532999364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -24)
 material_override = SubResource("StandardMaterial3D_fnvxh")
 mesh = SubResource("PrismMesh_dur6b")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Prism 2 x 4 _"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform Blocks/Prism 2 x 4 _" unique_id=1419496961]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Prism 2 x 4 _/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform Blocks/Prism 2 x 4 _/StaticBody3D" unique_id=2028395837]
 shape = SubResource("ConcavePolygonShape3D_xiv4v")
 
-[node name="Platforming Measuring Stick" type="Node3D" parent="."]
+[node name="Platforming Measuring Stick" type="Node3D" parent="." unique_id=1253039682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 2.5)
 visible = false
 
-[node name="Single Jump" type="MeshInstance3D" parent="Platforming Measuring Stick"]
+[node name="Single Jump" type="MeshInstance3D" parent="Platforming Measuring Stick" unique_id=178235696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CylinderMesh_dur6b")
 surface_material_override/0 = SubResource("StandardMaterial3D_xiv4v")
 
-[node name="Double Jump" type="MeshInstance3D" parent="Platforming Measuring Stick"]
+[node name="Double Jump" type="MeshInstance3D" parent="Platforming Measuring Stick" unique_id=1479401074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 mesh = SubResource("CylinderMesh_fnvxh")
 surface_material_override/0 = SubResource("StandardMaterial3D_d1tbq")

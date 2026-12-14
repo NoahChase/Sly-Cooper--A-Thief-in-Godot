@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://ckcrqtg88hr2y"]
+
+[ext_resource type="PackedScene" uid="uid://2rs5jrs6ebie" path="res://Scenes/Particles/particles_thief.tscn" id="1_nej0r"]
+
+[sub_resource type="Shader" id="Shader_spark"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+
+uniform sampler2D spark_texture : source_color, filter_linear_mipmap, repeat_disable;
+
+void vertex() {
+	vec4 center = VIEW_MATRIX * MODEL_MATRIX[3];
+	vec3 travel = (VIEW_MATRIX * vec4(MODEL_MATRIX[1].xyz, 0.0)).xyz;
+	vec4 clip_center = PROJECTION_MATRIX * center;
+	vec4 clip_travel = PROJECTION_MATRIX * vec4(travel, 0.0);
+	// Project the direction of travel onto the camera-facing quad.
+	vec2 up = travel.xy * clip_center.w - center.xy * clip_travel.w;
+	up = dot(up, up) > 0.00000001 ? normalize(up) : vec2(0.0, 1.0);
+	vec2 right = vec2(up.y, -up.x);
+	MODELVIEW_MATRIX = mat4(
+		vec4(right * length(MODEL_MATRIX[0].xyz), 0.0, 0.0),
+		vec4(up * length(MODEL_MATRIX[1].xyz), 0.0, 0.0),
+		vec4(0.0, 0.0, 1.0, 0.0),
+		center
+	);
+}
+
+void fragment() {
+	vec4 spark = texture(spark_texture, UV) * COLOR;
+	ALBEDO = spark.rgb;
+	ALPHA = spark.a * (1.0 - smoothstep(8.0, 20.0, length(VERTEX)));
+}
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xefpf"]
+load_path = "res://.godot/imported/Sly_Coin_Spark_1.png-76a925cfad04fd095adf66011e36ebb7.s3tc.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spark"]
+render_priority = 0
+shader = SubResource("Shader_spark")
+shader_parameter/spark_texture = SubResource("CompressedTexture2D_xefpf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_8ow56"]
+material = SubResource("ShaderMaterial_spark")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="Curve" id="Curve_62m1b"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.125, 0.5), 3.73545, 3.73545, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(0.875, 0.5), -3.735, -3.735, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_n8blw"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Particle_Spark" unique_id=1256863459 instance=ExtResource("1_nej0r")]
+emitting = false
+lifetime = 1.0
+one_shot = true
+speed_scale = 2.5
+explosiveness = 1.0
+randomness = 0.0
+mesh = SubResource("QuadMesh_8ow56")
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+linear_accel_min = 0.1
+linear_accel_max = 1.0
+tangential_accel_min = 0.0
+tangential_accel_max = 0.0
+damping_min = 0.0
+damping_max = 0.0
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_62m1b")
+color = Color(1, 1, 1, 1)
+hue_variation_curve = SubResource("Curve_n8blw")

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpwtla0dn4co0"]
+
+[ext_resource type="Texture2D" uid="uid://dg6j4wgasuhul" path="res://Assets/Textures/mossy_grass_smooth_seamless.png" id="1_y6gpo"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.22079998, 0.48, 0.29856, 1)
+albedo_texture = ExtResource("1_y6gpo")
+metallic_specular = 0.0
+rim_tint = 0.0
+ao_enabled = true
+ao_light_affect = 0.5
+backlight_enabled = true

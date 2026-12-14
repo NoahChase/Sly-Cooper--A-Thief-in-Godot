@@ -47,8 +47,8 @@ func decide_shoot():
 	shot_num += 1
 	var shoot_int = randi_range(1, 6)
 	fire.emit()
-	#$"Gun Audio".pitch_scale = randf_range(0.75, 1)
-	#$"Gun Audio".play()
+	$Gunshot.pitch_scale = randf_range(0.75, 1)
+	$Gunshot.play()
 	var projectile = projectile_scene.instantiate()
 	projectile.dont_shoot_parent = get_parent().get_node("HP Container")
 	get_tree().get_current_scene().add_child(projectile)

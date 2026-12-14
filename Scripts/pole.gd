@@ -12,6 +12,8 @@ extends Node3D
 @export var length = 0.0
 @export var start_clamp = 0.01
 @export var end_clamp = 0.99
+@export var torso_ik_lead := 1.5
+@export var align_climb_to_path := false
 @export var reversed = false
 @onready var player_on_target = false
 
@@ -49,11 +51,11 @@ func _physics_process(delta):
 				if Update.count == 3:
 					ball2player()
 		else:
-			# get test_ball to look at pole
-			var dir = test_ball.global_position - $"Path3D/PathFollow3D/Grip Offset".global_position
-			test_ball.rotation.y = atan2(dir.x, dir.z)
-			#make player look at pole
-			target.rot_container.rotation.y = lerp_angle(target.rot_container.rotation.y, test_ball.rotation.y, 0.15)
+			if not align_climb_to_path:
+				# Use the grip offset to face the pole.
+				var dir = test_ball.global_position - $"Path3D/PathFollow3D/Grip Offset".global_position
+				test_ball.rotation.y = atan2(dir.x, dir.z)
+				target.rot_container.rotation.y = lerp_angle(target.rot_container.rotation.y, test_ball.rotation.y, 0.15)
 			move_ball = false
 			var camera_direction = test_ball.global_transform.origin - target.camera_parent.camera.global_transform.origin
 			if target.state == target.ON_TARGET:
@@ -73,7 +75,7 @@ func _physics_process(delta):
 					path_follow_3d.progress_ratio += delta / (length / speed) + 0.002
 			#clamp path
 		path_follow_3d.progress_ratio = clamp(path_follow_3d.progress_ratio, start_clamp, end_clamp)
-		path_follow_3d_2.progress_ratio = path_follow_3d.progress_ratio + (1.5 / length) # For IK
+		path_follow_3d_2.progress = minf(path_follow_3d.progress + torso_ik_lead,path.curve.get_baked_length())
 		if path_follow_3d.progress_ratio <= start_clamp + 0.001 or path_follow_3d.progress_ratio >= end_clamp - 0.001:
 			test_ball.at_end = true
 		else:
@@ -104,6 +106,16 @@ func calculate_path_length(curve: Curve3D, subdivisions: int = 100) -> float:
 
 # Runtime Functions
 
+func get_climb_basis(yaw_basis: Basis) -> Basis:
+	var climb_up: Vector3 = -path_follow_3d.global_basis.z.normalized()
+	if climb_up.y < 0.0:
+		climb_up = -climb_up
+	# Convert the follower's tangent into pitch and roll relative to Sly's yaw.
+	var local_up := yaw_basis.inverse() * climb_up
+	var pitch := atan2(local_up.z, local_up.y)
+	var roll := atan2(-local_up.x, Vector2(local_up.y, local_up.z).length())
+	return yaw_basis * Basis.from_euler(Vector3(pitch, 0.0, roll))
+
 func ball2player():
 	# need to make the ball move toward the player on x and y, clamping at (-0.25,0.25) on x and y
 	if target != null:
@@ -113,7 +125,7 @@ func ball2player():
 		return
 		
 	# Get the closest offset on the curve
-	var closest_offset = path.curve.get_closest_offset(target.global_position)
+	var closest_offset = path.curve.get_closest_offset(path.to_local(target.global_position))
 	
 	# Convert offset to progress_ratio only if the rope isn't being manually moved
 	if length > 0:

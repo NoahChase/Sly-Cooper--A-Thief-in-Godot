@@ -6,9 +6,9 @@ interpolation_color_space = 1
 offsets = PackedFloat32Array(0, 0.3125, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_f8dor"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4b5t5"]
 seed = 7
-frequency = 0.015
+frequency = 0.08
 offset = Vector3(15.6, -30.5, 0)
 fractal_type = 2
 cellular_return_type = 6
@@ -22,7 +22,7 @@ domain_warp_fractal_gain = 0.995
 width = 128
 height = 128
 generate_mipmaps = false
-noise = SubResource("FastNoiseLite_f8dor")
+noise = SubResource("FastNoiseLite_4b5t5")
 color_ramp = SubResource("Gradient_jq4s7")
 seamless = true
 in_3d_space = true

@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://drluumk324478" path="res://Assets/Temp Imports/light_decal.png" id="6_g4erh"]
 [ext_resource type="PackedScene" uid="uid://bibovwn6qb1d8" path="res://Scenes/Design Tools/gun.tscn" id="7_5d2a2"]
 [ext_resource type="PackedScene" uid="uid://boqu820ng24ss" path="res://Scenes/Design Tools/heli_projectile.tscn" id="8_g4erh"]
+[ext_resource type="AudioStream" uid="uid://cqsiqx8here8b" path="res://Assets/Sounds/mrfriends-pistol-shot-233473-helicopter.mp3" id="9_0q5m4"]
+[ext_resource type="AudioStream" uid="uid://c5iiqoioervn3" path="res://Assets/Sounds/freesound_community-helicopter-sound-41975.mp3" id="9_rotor_sound"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vgy2a"]
 top_radius = 0.0
@@ -85,17 +87,14 @@ shape = SubResource("ConcavePolygonShape3D_6bql0")
 
 [node name="Target Point" parent="." index="2" unique_id=503662165 groups=["point"] instance=ExtResource("5_rnr60")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.7283505, -4.6963086)
-adj_fov = true
 jump_mult = 1.5
 
 [node name="Target Point3" parent="." index="3" unique_id=74715391 groups=["point"] instance=ExtResource("5_rnr60")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 4.1156545, 0)
-adj_fov = true
 jump_mult = 1.5
 
 [node name="Target Point2" parent="." index="4" unique_id=160800383 groups=["point"] instance=ExtResource("5_rnr60")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.8788755e-07, 2.6077702, 12.0625)
-adj_fov = true
 jump_mult = 1.5
 
 [node name="Look At Node" type="Node3D" parent="." index="5" unique_id=1143776663]
@@ -161,8 +160,12 @@ target_position = Vector3(0, -200, 0)
 
 [node name="gun" parent="Heli Spotlight/Look At Player" index="2" unique_id=609483846 instance=ExtResource("7_5d2a2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 projectile_scene = ExtResource("8_g4erh")
 projectile_speed = 96.0
+
+[node name="Gunshot2" type="AudioStreamPlayer3D" parent="Heli Spotlight/Look At Player/gun" index="4" unique_id=935286587]
+stream = ExtResource("9_0q5m4")
 
 [node name="TestMesh" type="MeshInstance3D" parent="Heli Spotlight" index="3" unique_id=983163587]
 visible = false
@@ -175,6 +178,12 @@ mesh = SubResource("SphereMesh_mnw6s")
 
 [node name="Detection Lost Timer" type="Timer" parent="Heli Spotlight" index="5" unique_id=604473138]
 one_shot = true
+
+[node name="Rotor Sound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=1745024388]
+stream = ExtResource("9_rotor_sound")
+volume_db = -5.0
+unit_size = 8.0
+autoplay = true
 
 [connection signal="body_entered" from="Heli Spotlight/Area Mover/Area3D" to="Heli Spotlight" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Heli Spotlight/Area Mover/Area3D" to="Heli Spotlight" method="_on_area_3d_body_exited"]

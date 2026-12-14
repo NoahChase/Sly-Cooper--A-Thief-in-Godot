@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dgtvxdjk1fosg"]
+
+[ext_resource type="Script" uid="uid://mdpnptw7h03v" path="res://Scripts/credits_menu.gd" id="1_6xbts"]
+[ext_resource type="Texture2D" uid="uid://clv65uuaqso0p" path="res://Assets/Textures/Icons/Sly_Menu_V9.png" id="1_mgje6"]
+[ext_resource type="Texture2D" uid="uid://dvhgfd2o2g7ft" path="res://Assets/Textures/Icons/Binocucom_V1_-_A_Thief_in_Paris.png" id="2_6xbts"]
+[ext_resource type="Theme" uid="uid://hih0pywt4u2b" path="res://Assets/Fonts/Cartoon Font Theme.tres" id="3_ll0m3"]
+[ext_resource type="Texture2D" uid="uid://pcq4og8s3lyk" path="res://sly cooper classic title logo.png" id="5_ll0m3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m48tj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jex3y"]
+
+[node name="CreditsMenu" type="Control" unique_id=1455125250]
+process_mode = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6xbts")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1260908560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SlyMenuV9" type="Sprite2D" parent="CenterContainer" unique_id=1803629694]
+visible = false
+position = Vector2(20, -90)
+texture = ExtResource("1_mgje6")
+
+[node name="BinocucomV1AThiefInParis" type="Sprite2D" parent="CenterContainer" unique_id=260556960]
+visible = false
+texture = ExtResource("2_6xbts")
+offset = Vector2(20, 20)
+
+[node name="Credits Label" type="Label" parent="CenterContainer" unique_id=1694530765]
+layout_mode = 2
+offset_transform_position = Vector2(0, -128)
+theme = ExtResource("3_ll0m3")
+theme_override_constants/line_spacing = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m48tj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jex3y")
+text = "Founder / Director.....................................Noah Chase
+Project Manager	................................Alexander Burton
+Gameplay Tech...........................................Noah Chase
+Environment Art..................John Darrow III,  Noah Chase
+Character Art & Animation......................John Darrow III
+Texture & Utility Art..............Nick Savarese,  Noah Chase
+UI/UX Development..................................Jhass Theisen
+Audio............................................................Pixabay"
+horizontal_alignment = 3
+
+[node name="Resume Button" type="Button" parent="CenterContainer/Credits Label" unique_id=516200991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = 280.0
+offset_right = 124.5
+offset_bottom = 372.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_ll0m3")
+text = "Return"
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer" unique_id=634891562]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -384)
+
+[node name="SlyCooperClassicTitleLogo" type="Sprite2D" parent="CenterContainer/CenterContainer" unique_id=1247817069]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("5_ll0m3")
+
+[connection signal="pressed" from="CenterContainer/Credits Label/Resume Button" to="." method="signal_resume"]

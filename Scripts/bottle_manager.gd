@@ -9,7 +9,16 @@ var all_bottles_picked_up = false
 
 func _ready() -> void:
 	bottles_count_max = bottles.size() #make saved variable
-	bottles_count = bottles_count_max - bottles.size() #make saved variable
+	
+	var count_num = 0
+	for bottle in bottles:
+		if Update.collected_bottles.has(Update.bottle_key(bottle)):
+			bottle.picked_up = true
+			bottle.bottle_mesh.hide()
+		if not bottle.picked_up:
+			count_num += 1
+	
+	bottles_count = bottles_count_max - count_num #make saved variable
 	
 	#update which bottles the world is counting (for player ui)
 	Update.current_bottles = bottles_count
@@ -19,6 +28,7 @@ func _ready() -> void:
 func on_bottle_picked_up(bottle):
 	bottle.picked_up = true
 	bottle.bottle_mesh.visible = false
+	Update.collected_bottles[Update.bottle_key(bottle)] = true
 	if bottles_count < bottles_count_max:
 		bottles_count += 1
 	Update.current_bottles = bottles_count

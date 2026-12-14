@@ -21,49 +21,68 @@ script = ExtResource("1_xkv6f")
 [node name="UI Mouse Controller" parent="." unique_id=1112384795 instance=ExtResource("2_vbq58")]
 layout_mode = 1
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1724448339]
-show_behind_parent = true
-z_index = -2
-layout_mode = 0
-offset_left = -28.0
-offset_top = -27.0
-offset_right = 1943.0
-offset_bottom = 1104.0
-color = Color(0, 0, 0, 1)
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=816235073]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -22.0
+offset_right = 60.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Death label" type="Label" parent="." unique_id=1418947851]
-top_level = true
-visibility_layer = 1023
+[node name="Restart Button" type="Button" parent="CenterContainer" unique_id=1842345341]
+layout_mode = 2
+theme = ExtResource("3_8ws65")
+text = "Restart"
+
+[node name="Exit Button" type="Button" parent="CenterContainer/Restart Button" unique_id=610713632]
 layout_mode = 0
-offset_left = 897.0
-offset_top = 452.0
-offset_right = 966.0
-offset_bottom = 475.0
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 95.0
+offset_bottom = 88.00002
+theme = ExtResource("3_8ws65")
+text = "Quit"
+
+[node name="Death label" type="Label" parent="CenterContainer/Restart Button" unique_id=1418947851]
+visibility_layer = 1023
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -62.0
+offset_right = 61.000366
+offset_bottom = -25.99939
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("3_8ws65")
 text = "You Died"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Exit Button" type="Button" parent="." unique_id=610713632]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1367667028]
+show_behind_parent = true
+z_index = -3
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.028
-anchor_bottom = 0.053
-offset_left = 886.0
-offset_top = 582.0
-offset_right = 972.24
-offset_bottom = 591.76
-theme = ExtResource("3_8ws65")
-text = "Quit"
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40464.0
+offset_top = -11990.0
+offset_right = 42707.0
+offset_bottom = 14769.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Restart Button" type="Button" parent="." unique_id=1842345341]
-layout_mode = 0
-offset_left = 886.0
-offset_top = 493.0
-offset_right = 1028.0
-offset_bottom = 563.0
-theme = ExtResource("3_8ws65")
-text = "Restart"
-
-[connection signal="pressed" from="Exit Button" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Restart Button/Exit Button" to="." method="_on_exit_button_pressed"]

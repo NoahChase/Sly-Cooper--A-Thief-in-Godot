@@ -28,7 +28,7 @@ var default_camera_offset := Vector3(0, 0, -4.5)
 var target_fov = 75.0 
 
 # Spring smoothing factors
-var rotation_spring = 0.15
+var rotation_spring = 0.5
 var position_spring = 0.25 # if this value is too low, camera will move into walls
 var fov_spring = 0.25
 var pitch_adjust_spring = 0.015
@@ -51,7 +51,15 @@ func _physics_process(delta):
 	var cam_input_x = Input.get_axis("right_stick_right", "right_stick_left")
 	var cam_input_y = Input.get_axis("right_stick_down", "right_stick_up")
 	var stick_vector = Vector2(cam_input_x, cam_input_y)
-
+	
+	if camera_player.BINOCUCOM:
+		var binoc_sens = 0.5 * pow((camera.fov / 70.0), 0.5)
+		pitch_sens = binoc_sens
+		yaw_sens = binoc_sens
+		var cam_input_x_2 = Input.get_axis("left_stick_right", "left_stick_left")
+		var cam_input_y_2 = Input.get_axis("left_stick_up", "left_stick_down")
+		stick_vector = Vector2(cam_input_x + cam_input_x_2, cam_input_y_2)
+	
 	# Dead zone
 	var dead_zone = 0.1
 	var stick_magnitude = stick_vector.length()
@@ -98,17 +106,23 @@ func _physics_process(delta):
 	elif camera_player.BINOCUCOM:
 		var zoom_target = target_fov
 		var zoom = 0.0
-		if Input.is_action_pressed("ui_up"):
-			zoom = abs(Input.get_action_strength("ui_up"))
+		if Input.is_action_pressed("right_stick_up"):
+			zoom = abs(Input.get_action_strength("right_stick_up"))
+			zoom_target = 10.0
+		elif Input.is_action_pressed("right_stick_down"):
+			zoom = abs(Input.get_action_strength("right_stick_down"))
+			zoom_target = 60.0
+		if Input.is_action_pressed("LMB"):
+			zoom = 1.0
 			zoom_target = 15.0
-		elif Input.is_action_pressed("ui_down"):
-			zoom = abs(Input.get_action_strength("ui_down"))
-			zoom_target = 70.0
+		elif Input.is_action_pressed("RMB"):
+			zoom = 1.0
+			zoom_target = 60.0
 		if zoom <= 0.1:
 			zoom = 0.0
 		zoom = clamp(zoom, 0.0, 1.0)
-		var zoomed_fov = lerp(target_fov, zoom_target, zoom)
-		target_fov = lerp(target_fov, zoomed_fov, 0.0375 * zoom)
+		var zoomed_fov = move_toward(target_fov, zoom_target, 0.7 * zoom)
+		target_fov = lerp(target_fov, zoomed_fov, zoom)
 		target_fov = clamp(target_fov, 15.0, 70.0)
 		
 		$"Audio Mouse Move".pitch_scale = clamp(0.7 * zoom, 0.5, 0.7)
@@ -121,7 +135,7 @@ func _physics_process(delta):
 		
 	elif camera_player.target != null:
 		if camera_player.target.adj_fov:
-			target_fov = 85.0
+			target_fov = 45.0
 		$"Audio Mouse Move".playing = false
 	else:
 		target_fov = 75.0 #standard fov

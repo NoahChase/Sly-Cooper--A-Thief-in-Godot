@@ -3,6 +3,10 @@ extends Control
 enum {PAUSE, CONTROLS, UPGRADES}
 @onready var screen = PAUSE
 
+@export var pause_menu = Control
+@export var controls_menu = Control
+@export var upgrades_menu = Control
+
 func _ready() -> void:
 	change_screen(PAUSE)
 	visible = false
@@ -16,27 +20,27 @@ func change_screen(menu):
 	screen = menu
 	match screen:
 		PAUSE:
-			$"Pause Menu".visible = true
-			$"Pause Menu".process_mode = Node.PROCESS_MODE_ALWAYS
-			$ControlsMenu.visible = false
-			$ControlsMenu.process_mode = Node.PROCESS_MODE_DISABLED
-			$UpgradesMenu.visible = false
-			$UpgradesMenu.process_mode = Node.PROCESS_MODE_DISABLED
+			pause_menu.visible = true
+			pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+			controls_menu.visible = false
+			controls_menu.process_mode = Node.PROCESS_MODE_DISABLED
+			upgrades_menu.visible = false
+			upgrades_menu.process_mode = Node.PROCESS_MODE_DISABLED
 		CONTROLS:
-			$"Pause Menu".visible = false
-			$"Pause Menu".process_mode = Node.PROCESS_MODE_DISABLED
-			$ControlsMenu.visible = true
-			$ControlsMenu.process_mode = Node.PROCESS_MODE_ALWAYS
-			$UpgradesMenu.visible = false
-			$UpgradesMenu.process_mode = Node.PROCESS_MODE_DISABLED
+			pause_menu.visible = false
+			pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
+			controls_menu.visible = true
+			controls_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+			upgrades_menu.visible = false
+			upgrades_menu.process_mode = Node.PROCESS_MODE_DISABLED
 		UPGRADES:
-			$UpgradesMenu.set_text()
-			$"Pause Menu".visible = false
-			$"Pause Menu".process_mode = Node.PROCESS_MODE_DISABLED
-			$ControlsMenu.visible = false
-			$ControlsMenu.process_mode = Node.PROCESS_MODE_DISABLED
-			$UpgradesMenu.visible = true
-			$UpgradesMenu.process_mode = Node.PROCESS_MODE_ALWAYS
+			upgrades_menu.set_text()
+			pause_menu.visible = false
+			pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
+			controls_menu.visible = false
+			controls_menu.process_mode = Node.PROCESS_MODE_DISABLED
+			upgrades_menu.visible = true
+			upgrades_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _on_pause() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

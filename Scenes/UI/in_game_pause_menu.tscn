@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://b4e1xeqdaeuqp" path="res://Scenes/UI/controls_menu.tscn" id="2_wlwmn"]
 [ext_resource type="PackedScene" uid="uid://b8g3llu28vgv8" path="res://Scenes/UI/upgrades_menu.tscn" id="3_gravo"]
 [ext_resource type="Theme" uid="uid://hih0pywt4u2b" path="res://Assets/Fonts/Cartoon Font Theme.tres" id="3_i5cyu"]
+[ext_resource type="Texture2D" uid="uid://clv65uuaqso0p" path="res://Assets/Textures/Icons/Sly_Menu_V9.png" id="5_02vgk"]
 [ext_resource type="Texture2D" uid="uid://dvhgfd2o2g7ft" path="res://Assets/Textures/Icons/Binocucom_V1_-_A_Thief_in_Paris.png" id="6_en4al"]
 
-[node name="InGamePauseMenu" type="Control" unique_id=333626555]
+[node name="InGamePauseMenu" type="Control" unique_id=333626555 node_paths=PackedStringArray("pause_menu", "controls_menu", "upgrades_menu")]
 process_mode = 4
 top_level = true
 layout_mode = 3
@@ -17,6 +18,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gravo")
+pause_menu = NodePath("CenterContainer/Pause Menu")
+controls_menu = NodePath("ControlsMenu")
+upgrades_menu = NodePath("UpgradesMenu")
 
 [node name="UI Mouse Controller" parent="." unique_id=425618333 instance=ExtResource("1_srmwo")]
 layout_mode = 1
@@ -30,36 +34,67 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -963.5
-offset_top = -540.5
-offset_right = 963.5
-offset_bottom = 540.5
+offset_left = -10597.0
+offset_top = -4841.0
+offset_right = 10642.0
+offset_bottom = 5290.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0.008333325, 0.1, 1)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Pause Menu" type="Control" parent="." unique_id=2003953002]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ControlsMenu" parent="." unique_id=1584024405 instance=ExtResource("2_wlwmn")]
+layout_mode = 1
 
-[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=1228411387]
+[node name="UpgradesMenu" parent="." unique_id=2128874207 instance=ExtResource("3_gravo")]
+layout_mode = 1
+offset_top = -1.0
+offset_bottom = -1.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=37820695]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 815.5
-offset_top = 345.0
-offset_right = 1064.5
-offset_bottom = 437.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="SlyMenuV9" type="Sprite2D" parent="CenterContainer" unique_id=722466742]
+position = Vector2(20, -90)
+texture = ExtResource("5_02vgk")
+
+[node name="BinocucomV1AThiefInParis" type="Sprite2D" parent="CenterContainer" unique_id=751192007]
+visible = false
+texture = ExtResource("6_en4al")
+offset = Vector2(20, 20)
+
+[node name="Pause Menu" type="Control" parent="CenterContainer" unique_id=2003953002]
+layout_mode = 2
+
+[node name="Resume Button" type="Button" parent="CenterContainer/Pause Menu" unique_id=1228411387]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = -175.0
+offset_right = 124.5
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(0, -128)
 theme = ExtResource("3_i5cyu")
 text = "Keep Playing"
 
-[node name="Upgrades Button" type="Button" parent="Pause Menu/Resume Button" unique_id=1196818825]
+[node name="Upgrades Button" type="Button" parent="CenterContainer/Pause Menu/Resume Button" unique_id=1196818825]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -75,7 +110,7 @@ grow_vertical = 2
 theme = ExtResource("3_i5cyu")
 text = "Thief Net Upgrades"
 
-[node name="Quit Button" type="Button" parent="Pause Menu/Resume Button" unique_id=1791879908]
+[node name="Quit Button" type="Button" parent="CenterContainer/Pause Menu/Resume Button" unique_id=1791879908]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -91,21 +126,7 @@ grow_vertical = 2
 theme = ExtResource("3_i5cyu")
 text = "Quit Game"
 
-[node name="ControlsMenu" parent="." unique_id=1584024405 instance=ExtResource("2_wlwmn")]
-visible = false
-layout_mode = 1
-
-[node name="UpgradesMenu" parent="." unique_id=2128874207 instance=ExtResource("3_gravo")]
-visible = false
-layout_mode = 1
-offset_top = -1.0
-offset_bottom = -1.0
-
-[node name="BinocucomV1AThiefInParis" type="Sprite2D" parent="." unique_id=751192007]
-position = Vector2(960, 540)
-texture = ExtResource("6_en4al")
-
-[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="Pause Menu/Resume Button/Upgrades Button" to="." method="_on_upgrades_button_pressed"]
-[connection signal="pressed" from="Pause Menu/Resume Button/Quit Button" to="." method="_on_quit_button_pressed"]
 [connection signal="main_manu_pressed" from="UpgradesMenu" to="." method="_on_upgrades_menu_main_manu_pressed"]
+[connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button/Upgrades Button" to="." method="_on_upgrades_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button/Quit Button" to="." method="_on_quit_button_pressed"]

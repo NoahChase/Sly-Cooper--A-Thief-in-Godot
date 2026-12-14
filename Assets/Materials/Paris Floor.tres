@@ -1,10 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://ci6u1vuvtooqq"]
 
+[ext_resource type="Texture2D" uid="uid://cj8ekqta7u5g5" path="res://Assets/Textures/cobble_sparse_bnw.png" id="1_jttsv"]
+
 [resource]
 diffuse_mode = 3
 specular_mode = 1
 albedo_color = Color(0.28, 0.320833, 0.35, 1)
+albedo_texture = ExtResource("1_jttsv")
 metallic_specular = 0.0
 rim_tint = 0.0
 ao_enabled = true
 ao_light_affect = 0.5
+uv1_scale = Vector3(0.5, 0.5, 0.5)

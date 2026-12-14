@@ -1,9 +1,12 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cl40r0faqkrd5"]
 
+[ext_resource type="Texture2D" uid="uid://bj2mkty886u5v" path="res://Assets/Textures/tile_straight.png" id="1_bd0f4"]
+
 [resource]
 diffuse_mode = 3
 specular_mode = 1
 albedo_color = Color(0.1875, 0.203125, 0.25, 1)
+albedo_texture = ExtResource("1_bd0f4")
 metallic = 0.1
 metallic_specular = 0.1
 roughness = 0.75

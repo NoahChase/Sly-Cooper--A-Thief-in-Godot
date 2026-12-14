@@ -172,10 +172,34 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("BinocucomV1AThiefInParis:modulate")
+tracks/0/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -188,10 +212,34 @@ length = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("BinocucomV1AThiefInParis:modulate")
+tracks/0/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.125),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -204,10 +252,34 @@ length = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("BinocucomV1AThiefInParis:modulate")
+tracks/0/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer3/BinocucomV1AThiefInParis/Black Bars 2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.125),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -219,6 +291,59 @@ _data = {
 &"RESET": SubResource("Animation_h16j2"),
 &"hide binocucom": SubResource("Animation_70tlj"),
 &"show binocucom": SubResource("Animation_pxha4")
+}
+
+[sub_resource type="Animation" id="Animation_t8y6c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Black Screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_g5jtt"]
+resource_name = "fade from black"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Black Screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rkx0k"]
+resource_name = "fade to black"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Black Screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l75i2"]
+_data = {
+&"RESET": SubResource("Animation_t8y6c"),
+&"fade from black": SubResource("Animation_g5jtt"),
+&"fade to black": SubResource("Animation_rkx0k")
 }
 
 [node name="Sly HUD" type="Control" unique_id=1394045422 node_paths=PackedStringArray("hp_progress")]
@@ -323,7 +448,57 @@ libraries/ = SubResource("AnimationLibrary_h16j2")
 [node name="AnimationPlayer BINOCUCOM" type="AnimationPlayer" parent="." unique_id=1817615322]
 libraries/ = SubResource("AnimationLibrary_t8y6c")
 
-[node name="BinocucomV1AThiefInParis" type="Sprite2D" parent="." unique_id=1424334295]
+[node name="Black Screen" type="ColorRect" parent="." unique_id=1951432963]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(960, 540)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39517.0
+offset_top = -25546.0
+offset_right = 39536.0
+offset_bottom = 24795.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer3" type="CenterContainer" parent="." unique_id=1706245073]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BinocucomV1AThiefInParis" type="Sprite2D" parent="CenterContainer3" unique_id=1424334295]
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_318e7")
+
+[node name="Black Bars 1" type="ColorRect" parent="CenterContainer3/BinocucomV1AThiefInParis" unique_id=1644728293]
+modulate = Color(1, 1, 1, 0)
+offset_left = -14245.0
+offset_top = -5922.0
+offset_right = -960.0
+offset_bottom = 5990.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Black Bars 2" type="ColorRect" parent="CenterContainer3/BinocucomV1AThiefInParis" unique_id=1728690760]
+modulate = Color(1, 1, 1, 0)
+offset_left = 960.0
+offset_top = -5999.0
+offset_right = 14245.0
+offset_bottom = 5913.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer RELOAD SCENE" type="AnimationPlayer" parent="." unique_id=1844727913]
+libraries/ = SubResource("AnimationLibrary_l75i2")
+
+[node name="Reload Scene Timer" type="Timer" parent="." unique_id=1848505817]
