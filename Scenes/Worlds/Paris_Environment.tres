@@ -122,26 +122,36 @@ void sky() {
 }
 "
 
+[sub_resource type="Gradient" id="Gradient_msqbg"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.4241573, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.72214353, 0.72214353, 0.72214353, 1, 1, 1, 1, 1)
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_a202f"]
 noise_type = 2
 seed = 11
-frequency = 0.0034
+frequency = 0.0067
 offset = Vector3(-135.59, -28, 50.84)
 cellular_jitter = 1.275
 domain_warp_enabled = true
-domain_warp_amplitude = 32.0
+domain_warp_amplitude = 16.0
 domain_warp_frequency = 0.015
 domain_warp_fractal_octaves = 10
-domain_warp_fractal_lacunarity = 0.98
-domain_warp_fractal_gain = 32.78
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 0.75
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_noarx"]
 width = 1024
 height = 1024
 generate_mipmaps = false
 noise = SubResource("FastNoiseLite_a202f")
+color_ramp = SubResource("Gradient_msqbg")
 seamless = true
 in_3d_space = true
+
+[sub_resource type="Gradient" id="Gradient_mnkqs"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.78370786)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4xowi"]
 noise_type = 2
@@ -156,7 +166,7 @@ domain_warp_enabled = true
 domain_warp_amplitude = 28.0
 domain_warp_frequency = 1.075
 domain_warp_fractal_octaves = 9
-domain_warp_fractal_lacunarity = -0.62
+domain_warp_fractal_lacunarity = -0.6
 domain_warp_fractal_gain = 1.645
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a202f"]
@@ -164,6 +174,7 @@ width = 1024
 height = 1024
 generate_mipmaps = false
 noise = SubResource("FastNoiseLite_4xowi")
+color_ramp = SubResource("Gradient_mnkqs")
 seamless = true
 in_3d_space = true
 
@@ -185,7 +196,7 @@ shader_parameter/sun_angle_max = 30.0
 shader_parameter/sun_curve = 0.0
 shader_parameter/exposure = 1.0
 shader_parameter/cloud_color = Color(0.375, 0.46875, 0.75, 0.19607843)
-shader_parameter/cloud_distance = 0.06
+shader_parameter/cloud_distance = 0.065
 shader_parameter/cloud_direction = Vector2(0.25, 1.5)
 shader_parameter/cloud_direction2 = Vector2(1.5, 0.25)
 shader_parameter/cloud_scale = Vector2(0.125, 0.125)

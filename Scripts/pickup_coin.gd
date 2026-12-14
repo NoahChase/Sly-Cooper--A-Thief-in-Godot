@@ -6,13 +6,13 @@ signal coin_picked_up
 @export var can_fall = true
 @export var particle: CPUParticles3D
 @export var lerp_to_player = false
+@export var trail = Trail3D
 @onready var rays_h = [$"RayCast3D H", $"RayCast3D H2"]
 @onready var rays_v = $"RayCast3D V"
 @onready var player = null
 @onready var pickup_sound: AudioStreamPlayer = $"Pickup Sound"
 @onready var pickup_sound_2: AudioStreamPlayer = $"Pickup Sound2"
 @onready var pickup_sound_3: AudioStreamPlayer = $"Pickup Sound3"
-
 var lerp_val = 0.0
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -39,6 +39,8 @@ func _physics_process(delta):
 	else:
 		if not can_fall and is_instance_valid(player): # conditions to pick up coin
 			if lerp_to_player:
+				if trail != null:
+					trail.emitting = true
 				lerp_val = lerp(lerp_val, 1.0, 0.033)
 				#swirl orbit lerp
 				var to_target: Vector3 = player.global_position + Vector3(0.0, 1.0, 0.0) - global_position

@@ -4929,11 +4929,11 @@ light_bake_mode = 1
 shadow_enabled = true
 shadow_bias = 0.05
 shadow_opacity = 0.5
+sky_mode = 1
 directional_shadow_split_1 = 0.25
 directional_shadow_split_2 = 0.5
 directional_shadow_split_3 = 0.75
 directional_shadow_blend_splits = true
-sky_mode = 1
 
 [node name="VoxelGI" type="VoxelGI" parent="." unique_id=815399782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.71481, 18.3081, 42.4118)
@@ -7948,7 +7948,7 @@ reversed = true
 curve = SubResource("Curve3D_su48b")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Thief Points/POLES/Thief Moves POLE7/Path3D" unique_id=705330789]
-transform = Transform3D(0.86336654, 0.45633695, -0.21500601, -0.45459908, 0.5191213, -0.7236986, -0.21864589, 0.72260237, 0.6556892, 7.0555916, 26.595415, 54.41854)
+transform = Transform3D(0.8633665, 0.45633695, -0.21500601, -0.45459905, 0.5191213, -0.7236986, -0.21864587, 0.72260237, 0.6556892, 7.0555916, 26.595415, 54.41854)
 progress = 4.17492
 loop = false
 
@@ -7961,7 +7961,7 @@ parent = NodePath("../../../..")
 invisible = false
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Thief Points/POLES/Thief Moves POLE7/Path3D" unique_id=479879524]
-transform = Transform3D(0.8634027, 0.45635253, -0.21501553, -0.45461813, 0.51913905, -0.7237307, -0.21865503, 0.7226271, 0.6557182, 7.0555916, 26.595415, 54.41854)
+transform = Transform3D(0.8634026, 0.45635253, -0.21501553, -0.4546181, 0.51913905, -0.7237307, -0.21865502, 0.7226271, 0.6557182, 7.0555916, 26.595415, 54.41854)
 progress = 4.17492
 loop = false
 
@@ -8816,25 +8816,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 16, 56)
 [node name="pickup_diamond6" parent="Diamond Manager" unique_id=1095632693 instance=ExtResource("85_i1ch7")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 3.3169873, 8.593333, 76.25)
 
-[connection signal="player_detected" from="helicopter-carmelita" to="Music Manager" method="track_chase_in"]
 [connection signal="player_detected" from="helicopter-carmelita" to="Music Manager" method="track_main_out"]
-[connection signal="player_lost" from="helicopter-carmelita" to="Music Manager" method="track_chase_out"]
+[connection signal="player_detected" from="helicopter-carmelita" to="Music Manager" method="track_chase_in"]
 [connection signal="player_lost" from="helicopter-carmelita" to="Music Manager" method="track_main_in"]
+[connection signal="player_lost" from="helicopter-carmelita" to="Music Manager" method="track_chase_out"]
 [connection signal="body_in" from="helicopter-carmelita/Music Track Modulator" to="Music Manager" method="track_main_out"]
 [connection signal="body_in" from="helicopter-carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_in"]
-[connection signal="body_out" from="helicopter-carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_out"]
 [connection signal="body_out" from="helicopter-carmelita/Music Track Modulator" to="Music Manager" method="track_main_in"]
+[connection signal="body_out" from="helicopter-carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_out"]
 [connection signal="body_entered" from="helicopter-carmelita/Music Track Modulator/Area3D" to="helicopter-carmelita/Music Track Modulator" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="helicopter-carmelita/Music Track Modulator/Area3D" to="helicopter-carmelita/Music Track Modulator" method="_on_area_3d_body_exited"]
 [connection signal="pause" from="Player_ Sly" to="InGamePauseMenu" method="_on_pause"]
 [connection signal="state_chase" from="enemy_carmelita" to="Music Manager" method="track_chase_in"]
-[connection signal="state_idle" from="enemy_carmelita" to="Music Manager" method="track_chase_out"]
 [connection signal="state_idle" from="enemy_carmelita" to="Music Manager" method="track_main_in"]
+[connection signal="state_idle" from="enemy_carmelita" to="Music Manager" method="track_chase_out"]
 [connection signal="state_search" from="enemy_carmelita" to="Music Manager" method="track_chase_out"]
 [connection signal="body_in" from="enemy_carmelita/Music Track Modulator" to="Music Manager" method="track_main_out"]
 [connection signal="body_in" from="enemy_carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_in"]
-[connection signal="body_out" from="enemy_carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_out"]
 [connection signal="body_out" from="enemy_carmelita/Music Track Modulator" to="Music Manager" method="track_main_in"]
+[connection signal="body_out" from="enemy_carmelita/Music Track Modulator" to="Music Manager" method="track_sneak_out"]
 [connection signal="body_entered" from="Thief Points/WALL NOTCH/Wall Notch/Area3D" to="Thief Points/WALL NOTCH/Wall Notch" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Thief Points/WALL NOTCH/Wall Notch/Area3D" to="Thief Points/WALL NOTCH/Wall Notch" method="_on_area_3d_body_exited"]
 [connection signal="body_entered" from="Thief Points/WALL NOTCH/Wall Notch2/Area3D" to="Thief Points/WALL NOTCH/Wall Notch2" method="_on_area_3d_body_entered"]
