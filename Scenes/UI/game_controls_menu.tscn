@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cf5e8nf70gc4s"]
+
+[ext_resource type="Theme" uid="uid://hih0pywt4u2b" path="res://Assets/Fonts/Cartoon Font Theme.tres" id="1_lum8f"]
+[ext_resource type="Script" uid="uid://2mpx7t6ohitm" path="res://Scripts/game_controls_menu.gd" id="1_xxa63"]
+[ext_resource type="Texture2D" uid="uid://pcq4og8s3lyk" path="res://sly cooper classic title logo.png" id="2_xxa63"]
+
+[node name="game_controls_menu" type="Control" unique_id=801084731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xxa63")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1673791938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Settings Button" type="Label" parent="CenterContainer" unique_id=1948215615]
+layout_mode = 2
+offset_transform_position = Vector2(0, -128)
+theme = ExtResource("1_lum8f")
+theme_override_constants/line_spacing = 33
+
+[node name="Music Button" type="Button" parent="CenterContainer/Settings Button" unique_id=1841480892]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = 44.0
+offset_right = 125.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_mode = 0
+theme = ExtResource("1_lum8f")
+text = "Music - On"
+
+[node name="Camera Button" type="Button" parent="CenterContainer/Settings Button/Music Button" unique_id=929391529]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = 68.0
+offset_right = 124.5
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_mode = 0
+theme = ExtResource("1_lum8f")
+text = "Camera - Modern"
+
+[node name="Return Button" type="Button" parent="CenterContainer/Settings Button/Music Button/Camera Button" unique_id=1425201927]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = 69.0
+offset_right = 124.5
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_mode = 0
+theme = ExtResource("1_lum8f")
+text = "Return"
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer" unique_id=316792091]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -384)
+
+[node name="SlyCooperClassicTitleLogo" type="Sprite2D" parent="CenterContainer/CenterContainer" unique_id=646612728]
+visible = false
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_xxa63")
+
+[connection signal="pressed" from="CenterContainer/Settings Button/Music Button" to="." method="_on_music_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Settings Button/Music Button/Camera Button" to="." method="_on_camera_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Settings Button/Music Button/Camera Button/Return Button" to="." method="_on_return_button_pressed"]

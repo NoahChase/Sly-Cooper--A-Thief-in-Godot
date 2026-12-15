@@ -44,9 +44,11 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ControlsMenu" parent="." unique_id=1584024405 instance=ExtResource("2_wlwmn")]
+visible = false
 layout_mode = 1
 
 [node name="UpgradesMenu" parent="." unique_id=2128874207 instance=ExtResource("3_gravo")]
+visible = false
 layout_mode = 1
 offset_top = -1.0
 offset_bottom = -1.0
@@ -75,6 +77,7 @@ texture = ExtResource("6_en4al")
 offset = Vector2(20, 20)
 
 [node name="Pause Menu" type="Control" parent="CenterContainer" unique_id=2003953002]
+process_mode = 4
 layout_mode = 2
 
 [node name="Resume Button" type="Button" parent="CenterContainer/Pause Menu" unique_id=1228411387]
@@ -101,14 +104,30 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -124.5
-offset_top = 108.0
-offset_right = 124.5
-offset_bottom = 200.0
+offset_left = -135.0
+offset_top = 66.0
+offset_right = 135.0
+offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_i5cyu")
 text = "Thief Net Upgrades"
+
+[node name="Controls Button" type="Button" parent="CenterContainer/Pause Menu/Resume Button" unique_id=2065054143]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = 180.0
+offset_right = 135.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_i5cyu")
+text = "Settings"
 
 [node name="Quit Button" type="Button" parent="CenterContainer/Pause Menu/Resume Button" unique_id=1791879908]
 layout_mode = 1
@@ -118,15 +137,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -124.5
-offset_top = 262.0
+offset_top = 293.0
 offset_right = 124.5
-offset_bottom = 354.0
+offset_bottom = 385.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_i5cyu")
 text = "Quit Game"
 
+[connection signal="return_button" from="ControlsMenu" to="." method="_on_controls_menu_return_button"]
 [connection signal="main_manu_pressed" from="UpgradesMenu" to="." method="_on_upgrades_menu_main_manu_pressed"]
 [connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button/Upgrades Button" to="." method="_on_upgrades_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button/Controls Button" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="CenterContainer/Pause Menu/Resume Button/Quit Button" to="." method="_on_quit_button_pressed"]

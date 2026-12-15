@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b7s2avu8jkejw"]
+
+[ext_resource type="Texture2D" uid="uid://c0fewbrhvvbyq" path="res://Assets/Textures/Icons/Sly_Onomatopoeia_Kapow.png" id="1_tmlnj"]
+[ext_resource type="Script" uid="uid://ccv3fi6y8w7t6" path="res://particle_text_generator.gd" id="2_ec3vk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdm0e"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_tmlnj")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_m34ev"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mm1r2"]
+curve = SubResource("Curve_m34ev")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vcs2s"]
+emission_shape_offset = Vector3(0, 1.5, 0)
+gravity = Vector3(0, -6.5, 0)
+scale_curve = SubResource("CurveTexture_mm1r2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_aptya"]
+
+[node name="POW Particle" type="GPUParticles3D" unique_id=900898923]
+top_level = true
+material_override = SubResource("StandardMaterial3D_xdm0e")
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vcs2s")
+draw_pass_1 = SubResource("QuadMesh_aptya")
+script = ExtResource("2_ec3vk")
+textures = Array[String](["res://Assets/Textures/Icons/Sly_Onomatopoeia_Kapow.png", "res://Assets/Textures/Icons/Sly_Onomatopoeia_Krunch.png", "res://Assets/Textures/Icons/Sly_Onomatopoeia_Thwak.png", "res://Assets/Textures/Icons/Sly_Onomatopoeia_Whack.png", "res://Assets/Textures/Icons/Sly_Onomatopoeia_Wham.png"])
+
+[node name="Queue_Free_Timer" type="Timer" parent="." unique_id=1378040587]
+
+[connection signal="timeout" from="Queue_Free_Timer" to="." method="_on_queue_free_timer_timeout"]

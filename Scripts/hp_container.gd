@@ -8,7 +8,9 @@ extends Node3D
 @export var damage_flash_time = 1.5
 @export var hurtboxes : Array[Area3D] = []
 @export var load_death_screen_on_death = false
+@export var spawn_hurt_particle = false
 @onready var damage_flash_timer = $"Damage Flash Timer"
+@onready var pow_particle = preload("res://Scenes/Particles/pow_particle.tscn")
 
 signal damage_taken
 signal health_is_zero
@@ -45,7 +47,8 @@ func _physics_process(delta: float) -> void:
 				can_take_damage = false
 				damage_flash_timer.start(damage_flash_time)
 				hurtbox.is_hit = false
-				
+				if spawn_hurt_particle == true:
+					spawn_hurt_text()
 
 func show_death_screen() -> void:
 	var death_screen = get_parent().get_parent().get_node("DeathScreen")
@@ -70,3 +73,8 @@ func add_hp(num):
 	if hp > maxHP:
 		hp = maxHP
 		
+
+func spawn_hurt_text():
+	var hurt_text = pow_particle.instantiate()
+	add_child(hurt_text)
+	hurt_text.global_transform.origin = global_transform.origin

@@ -33,6 +33,8 @@ var position_spring = 0.25 # if this value is too low, camera will move into wal
 var fov_spring = 0.25
 var pitch_adjust_spring = 0.015
 
+var invert = 1.0
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
@@ -40,13 +42,18 @@ func _input(event):
 	if event is InputEventMouseMotion and Input.get_mouse_mode() != 0:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) #always set to captured (confined mouse mode clamps yaw)
 		mouse_motion = true
-		yaw += -event.relative.x * (yaw_sens / 360) * avg_distance
-		pitch += -event.relative.y * (pitch_sens / 360) * avg_distance
+		yaw += -event.relative.x * (yaw_sens / 360) * avg_distance * invert
+		pitch += -event.relative.y * (pitch_sens / 360) * avg_distance * invert
 	else:
 		mouse_motion = false
 			
 
 func _physics_process(delta):
+	if Settings.camera_invert == true:
+		invert = -1.0
+	else:
+		invert = 1.0
+	
 	# --- Controller input ---
 	var cam_input_x = Input.get_axis("right_stick_right", "right_stick_left")
 	var cam_input_y = Input.get_axis("right_stick_down", "right_stick_up")
@@ -68,8 +75,8 @@ func _physics_process(delta):
 		stick_vector = Vector2.ZERO
 
 	# Adjust yaw and pitch with dynamic scaling
-	yaw += stick_vector.x * yaw_sens * delta * 1.75
-	pitch += stick_vector.y * pitch_sens * delta * 1.75
+	yaw += stick_vector.x * yaw_sens * delta * 1.75 * invert
+	pitch += stick_vector.y * pitch_sens * delta * 1.75 * invert
 	pitch = clamp(pitch, deg_to_rad(pitch_min), deg_to_rad(pitch_max))
 	yaw_sens = 1.0
 	pitch_sens = 0.75

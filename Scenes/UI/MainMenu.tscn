@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://yfearjp8uqa6" path="res://Assets/Music/Sly 2 Soundtrack - Museum.mp3" id="3_72sra"]
 [ext_resource type="Theme" uid="uid://hih0pywt4u2b" path="res://Assets/Fonts/Cartoon Font Theme.tres" id="3_jex3y"]
 [ext_resource type="PackedScene" uid="uid://dgtvxdjk1fosg" path="res://Scenes/UI/credits_menu.tscn" id="6_jex3y"]
+[ext_resource type="PackedScene" uid="uid://cf5e8nf70gc4s" path="res://Scenes/UI/game_controls_menu.tscn" id="7_744d7"]
 
 [node name="Control" type="Control" unique_id=740232342]
 layout_mode = 3
@@ -34,10 +35,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -963.5
-offset_top = -540.5
-offset_right = 963.5
-offset_bottom = 540.5
+offset_left = -4520.0
+offset_top = -4520.0
+offset_right = 4480.0
+offset_bottom = 4480.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -50,9 +51,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -124.5
+offset_left = -123.5
 offset_top = 44.0
-offset_right = 124.5
+offset_right = 125.5
 offset_bottom = 136.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -64,29 +65,50 @@ focus_mode = 0
 theme = ExtResource("3_jex3y")
 text = "Start Game"
 
-[node name="Quit Button" type="Button" parent="." unique_id=395388056]
+[node name="Controls Button" type="Button" parent="." unique_id=395388056]
 layout_mode = 0
 offset_left = -96.5
-offset_top = 181.0
+offset_top = 178.0
 offset_right = 139.5
-offset_bottom = 283.0
+offset_bottom = 271.0
 focus_neighbor_top = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_mode = 0
 theme = ExtResource("3_jex3y")
-text = "Quit"
+text = "Settings"
 
 [node name="Credits Button" type="Button" parent="." unique_id=900295423]
 layout_mode = 0
-offset_left = -103.5
-offset_top = 302.0
-offset_right = 149.5
-offset_bottom = 402.0
+offset_left = -105.5
+offset_top = 294.0
+offset_right = 147.5
+offset_bottom = 386.0
 focus_neighbor_top = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_mode = 0
 theme = ExtResource("3_jex3y")
 text = "Credits"
+
+[node name="Quit Button" type="Button" parent="." unique_id=1609505342]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.5
+offset_top = 390.0
+offset_right = 127.5
+offset_bottom = 482.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_mode = 0
+theme = ExtResource("3_jex3y")
+text = "Quit"
 
 [node name="Loading Label" type="Label" parent="." unique_id=22700305]
 visible = false
@@ -119,7 +141,14 @@ autoplay = true
 visible = false
 layout_mode = 1
 
+[node name="game_controls_menu" parent="." unique_id=801084731 instance=ExtResource("7_744d7")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="Start Button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="Quit Button" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Controls Button" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="Credits Button" to="." method="_on_control_button_pressed"]
+[connection signal="pressed" from="Quit Button" to="." method="_on_quit_button_pressed"]
 [connection signal="resume_pressed" from="CreditsMenu" to="." method="_on_resume_button_pressed"]
+[connection signal="music_button" from="game_controls_menu" to="." method="manage_menu_music"]
+[connection signal="return_button" from="game_controls_menu" to="." method="_on_game_controls_menu_return_button"]

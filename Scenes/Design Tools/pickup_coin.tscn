@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg6oba802dquj" path="res://Scripts/pickup_coin.gd" id="1_ltykn"]
 [ext_resource type="AudioStream" uid="uid://ddb3ah01yuhkn" path="res://Assets/Sounds/ksjsbwuil-glittering-clink-02-513920 - coin pickup.mp3" id="2_coin_sound"]
+[ext_resource type="PackedScene" uid="uid://b1s13x70huyvo" path="res://Assets/Models/Pickups/sly_coin_badge.glb" id="2_msqbg"]
 [ext_resource type="AudioStream" uid="uid://b1ievlh8o241a" path="res://Assets/Sounds/freesound_community-wind-chime-crunch-89306.mp3" id="3_0rmx0"]
 [ext_resource type="AudioStream" uid="uid://bqfrr1ifgvgjt" path="res://Assets/Sounds/dragon-studio-ding-sfx-472366 - treasure pickup.mp3" id="4_b27nk"]
 [ext_resource type="PackedScene" uid="uid://ckcrqtg88hr2y" path="res://Scenes/Particles/particle_spark.tscn" id="5_ibeti"]
@@ -33,7 +34,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/path = NodePath("Mesh/MeshInstance3D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -41,6 +42,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, -1.5708)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_fv07r"]
@@ -50,7 +63,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/path = NodePath("Mesh/MeshInstance3D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -58,6 +71,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, -1.5708), Vector3(0, 6.28319, -1.5708)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_88vds"]
@@ -71,14 +96,22 @@ top_level = true
 script = ExtResource("1_ltykn")
 particle = NodePath("Particle_Spark")
 lerp_to_player = true
-trail = NodePath("MeshInstance3D/Trail3D")
+trail = NodePath("Mesh/Trail3D")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=84975933]
+[node name="Mesh" type="Node3D" parent="." unique_id=1761645527]
+
+[node name="sly_coin_badge" parent="Mesh" unique_id=612925063 instance=ExtResource("2_msqbg")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh" unique_id=84975933]
 transform = Transform3D(-3.6199901e-06, 1, 0, -1, -3.6199901e-06, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 mesh = SubResource("CylinderMesh_fv07r")
+skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_ltykn")
 
-[node name="Trail3D" type="Trail3D" parent="MeshInstance3D" unique_id=527524653]
+[node name="Trail3D" type="Trail3D" parent="Mesh" unique_id=527524653]
+transform = Transform3D(-2.1277779e-06, 0.58778536, -0.8090172, -1.0000001, -3.6199904e-06, -2.9802322e-08, -2.928634e-06, 0.80901706, 0.5877855, 0, 0, 0)
 custom_aabb = AABB(-0.2, -0.2, -0.2, 0.4, 0.4, 0.4)
 emitting = false
 lifetime = 0.3
@@ -99,6 +132,7 @@ autoplay = &"idle spin"
 
 [node name="RayCast3D V" type="RayCast3D" parent="." unique_id=458286021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+target_position = Vector3(0, -0.75, 0)
 
 [node name="RayCast3D H" type="RayCast3D" parent="." unique_id=439390904]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.5, -0.45, 0)

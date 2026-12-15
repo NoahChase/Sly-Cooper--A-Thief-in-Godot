@@ -27,6 +27,7 @@ boot_splash/minimum_display_time=1000
 
 Update="*res://Scripts/UPDATE.gd"
 UnlockableManager="*res://Scripts/UNLOCKABLE_MANAGER.gd"
+Settings="*uid://h8bj2gicgdml"
 
 [debug]
 

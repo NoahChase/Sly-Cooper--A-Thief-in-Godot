@@ -265,6 +265,11 @@ func _physics_process(delta):
 
 ## STATE MANAGER
 func state_manager():
+	if stop_chase == true:
+		print("stop chase = true")
+		do_idle()
+		stop_chase = false #needs to be reset to meet chase conditions again
+		return
 	if state != CHASE:
 		if flashlight.player_detected:
 			target = flashlight.target
@@ -306,11 +311,6 @@ func state_manager():
 	#if Input.is_action_just_pressed("triangle"):
 		#stop_chase = true
 		
-	if stop_chase == true:
-		print("stop chase = true")
-		do_idle()
-		stop_chase = false #needs to be reset to meet chase conditions again
-		return
 ## DO STATE
 func do_chase():
 	state_chase.emit()

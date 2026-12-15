@@ -117,7 +117,7 @@ radius = 10.0
 closed = true
 bake_interval = 512.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 62.22371, 23.145206, 100.49204, 0, 0, 0, 0, 0, 0, 50.68152, 17.506168, 95.25257, 0, 0, 0, 0, 0, 0, 41.666393, 11.038399, 82.60283, 0, 0, 0, 0, 0, 0, 38.824833, 6.3752747, 67.844666, 0, 0, 0, 0, 0, 0, 31.054361, 7.8711586, 59.046844, 0, 0, 0, 0, 0, 0, 7.793688, 18.254488, 48.708935, 0, 0, 0, 0, 0, 0, -16.145294, 21.914469, 57.45711, 0, 0, 0, 0, 0, 0, -17.972004, 20.549187, 70.933685, 0, 0, 0, 0, 0, 0, -11.041108, 17.019901, 92.36786, 0, 0, 0, 0, 0, 0, -12.350483, 11.379602, 107.05035, 0, 0, 0, 0, 0, 0, -16.166674, 5.8777657, 117.54243, 0, 0, 0, 0, 0, 0, -24.766685, 4.1726418, 121.97014, 0, 0, 0, 0, 0, 0, -36.349937, 4.7370605, 120.43634, 0, 0, 0, 0, 0, 0, -48.101055, 2.4332123, 116.03219, 0, 0, 0, 0, 0, 0, -52.497677, 1.1392097, 110.33436, 0, 0, 0, 0, 0, 0, -58.172577, -1.8016644, 106.95083, 0, 0, 0, 0, 0, 0, -68.39337, -1.624115, 105.646645, 0, 0, 0, 0, 0, 0, -69.77794, 0.24757004, 98.49749, 0, 0, 0, 0, 0, 0, -69.54744, -0.9224129, 78.29993, 0, 0, 0, 0, 0, 0, -79.53904, -2.6912708, 75.96742, 0, 0, 0, 0, 0, 0, -78.67437, -1.263504, 66.25299, 0, 0, 0, 0, 0, 0, -71.583275, 3.8603973, 60.69367, 0, 0, 0, 0, 0, 0, -50.671246, 7.820034, 62.4592, 0, 0, 0, 0, 0, 0, -48.815586, 6.2482357, 47.5352, 0, 0, 0, 0, 0, 0, -64.165344, 3.7071896, 40.640995, 0, 0, 0, 0, 0, 0, -74.30174, 1.3505154, 36.088326, 0, 0, 0, 0, 0, 0, -58.25093, 1.6967087, 19.205345, 0, 0, 0, 0, 0, 0, -53.829914, 3.062687, 9.761738, 0, 0, 0, 0, 0, 0, -47.563255, 8.601311, 5.8950787, 0, 0, 0, 0, 0, 0, -39.94768, 14.400921, 10.287871, 0, 0, 0, 0, 0, 0, -25.891666, 17.311928, 7.106945, 0, 0, 0, 0, 0, 0, -17.119848, 19.659603, -1.300663, 0, 0, 0, 0, 0, 0, -6.829086, 23.194588, -0.05570984, 0, 0, 0, 0, 0, 0, 1.113059, 24.905209, 18.622238, 0, 0, 0, 0, 0, 0, 23.75823, 22.204308, 21.378275, 0, 0, 0, 0, 0, 0, 40.33946, 5.1030216, 48.454586, 0, 0, 0, 0, 0, 0, 76.613335, 11.881556, 60.7218, 0, 0, 0, 0, 0, 0, 86.33013, 14.881638, 72.01207, 0, 0, 0, 0, 0, 0, 87.59969, 19.335468, 89.085526, 0, 0, 0, 0, 0, 0, 79.46114, 21.227242, 100.84406),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 62.22371, 17.088547, 100.49204, 0, 0, 0, 0, 0, 0, 50.68152, 13.178062, 95.25257, 0, 0, 0, 0, 0, 0, 43.444122, 9.238266, 83.66826, 0, 0, 0, 0, 0, 0, 42.225372, 5.151726, 64.90069, 0, 0, 0, 0, 0, 0, 29.710783, 6.6478195, 55.112686, 0, 0, 0, 0, 0, 0, 7.9933023, 15.342567, 51.229786, 0, 0, 0, 0, 0, 0, -12.32317, 18.8209, 57.89068, 0, 0, 0, 0, 0, 0, -19.077072, 17.600677, 73.46074, 0, 0, 0, 0, 0, 0, -8.738928, 14.975227, 94.4764, 0, 0, 0, 0, 0, 0, -9.576218, 11.379602, 107.994125, 0, 0, 0, 0, 0, 0, -16.166674, 5.8777657, 117.54243, 0, 0, 0, 0, 0, 0, -24.766685, 4.1726418, 121.97014, 0, 0, 0, 0, 0, 0, -36.349937, 4.7370605, 120.43634, 0, 0, 0, 0, 0, 0, -48.101055, 2.4332123, 116.03219, 0, 0, 0, 0, 0, 0, -52.497677, 1.1392097, 110.33436, 0, 0, 0, 0, 0, 0, -58.172577, -1.8016644, 106.95083, 0, 0, 0, 0, 0, 0, -68.39337, -1.624115, 105.646645, 0, 0, 0, 0, 0, 0, -69.77794, 0.24757004, 98.49749, 0, 0, 0, 0, 0, 0, -69.54744, -0.9224129, 78.29993, 0, 0, 0, 0, 0, 0, -79.53904, -2.6912708, 75.96742, 0, 0, 0, 0, 0, 0, -78.67437, -1.263504, 66.25299, 0, 0, 0, 0, 0, 0, -71.583275, 3.8603973, 60.69367, 0, 0, 0, 0, 0, 0, -50.671246, 7.820034, 62.4592, 0, 0, 0, 0, 0, 0, -48.815586, 6.2482357, 47.5352, 0, 0, 0, 0, 0, 0, -64.165344, 3.7071896, 40.640995, 0, 0, 0, 0, 0, 0, -74.30174, 1.3505154, 36.088326, 0, 0, 0, 0, 0, 0, -58.25093, 1.6967087, 19.205345, 0, 0, 0, 0, 0, 0, -53.829914, 3.062687, 9.761738, 0, 0, 0, 0, 0, 0, -47.563255, 8.601311, 5.8950787, 0, 0, 0, 0, 0, 0, -39.94768, 14.400921, 10.287871, 0, 0, 0, 0, 0, 0, -25.891666, 17.311928, 7.106945, 0, 0, 0, 0, 0, 0, -17.119848, 19.659603, -1.300663, 0, 0, 0, 0, 0, 0, -6.829086, 23.194588, -0.05570984, 0, 0, 0, 0, 0, 0, 1.113059, 24.905209, 18.622238, 0, 0, 0, 0, 0, 0, 23.75823, 22.204308, 21.378275, 0, 0, 0, 0, 0, 0, 40.33946, 5.1030216, 48.454586, 0, 0, 0, 0, 0, 0, 76.613335, 11.881556, 60.7218, 0, 0, 0, 0, 0, 0, 86.33013, 14.881638, 72.01207, 0, 0, 0, 0, 0, 0, 87.59969, 19.335468, 89.085526, 0, 0, 0, 0, 0, 0, 79.46114, 21.227242, 100.84406),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 40
@@ -141,7 +141,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_10mdj"]
 resource_name = "paht"
-length = 96.0
+length = 200.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -150,7 +150,7 @@ tracks/0/path = NodePath("Path3D/PathFollow3D:progress_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 96),
+"times": PackedFloat32Array(0, 200),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
@@ -4963,14 +4963,15 @@ script = ExtResource("2_ru5vu")
 helicopter = NodePath("../helicopter-carmelita")
 path = NodePath("Path3D")
 path_follow = NodePath("Path3D/PathFollow3D")
+length = 633.11
 
 [node name="Path3D" type="Path3D" parent="Helicopter Path" unique_id=1091359260]
 curve = SubResource("Curve3D_ev1k4")
 debug_custom_color = Color(1, 0.43333334, 0, 1)
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Helicopter Path/Path3D" unique_id=770030120]
-transform = Transform3D(0.26825404, 0.20400374, 0.9413745, 0.4745285, 0.8223233, -0.3134681, -0.8381612, 0.5308534, 0.12381619, -1.624859, 20.265766, 50.234695)
-progress = 94.96703
+transform = Transform3D(0.098951615, 0.27843872, 0.9552217, 0.39353782, 0.8706333, -0.29458845, -0.91377777, 0.40510845, -0.023431256, -0.73463285, 17.308592, 52.668175)
+progress = 94.91787
 
 [node name="Heli Target" type="Node3D" parent="Helicopter Path/Path3D/PathFollow3D" unique_id=1673704709]
 
@@ -5468,7 +5469,7 @@ transform = Transform3D(0.573577, 0, -0.819153, 0, 1, 0, 0.819153, 0, 0.573577, 
 transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 49.0417, 0, 73.1558)
 
 [node name="a balcony11" parent="NOT NAVIGATION DUMP NODE" unique_id=82677563 instance=ExtResource("7_u86sc")]
-transform = Transform3D(-0.573577, 0, 0.819153, 0, 1, 0, -0.819153, 0, -0.573577, 59.7917, -1.25, 51.6558)
+transform = Transform3D(-0.573577, 0, 0.819153, 0, 1, 0, -0.819153, 0, -0.573577, 59.58691, -1.25, 51.799194)
 
 [node name="a balcony12" parent="NOT NAVIGATION DUMP NODE" unique_id=1335637493 instance=ExtResource("7_u86sc")]
 transform = Transform3D(-0.5, 0, 0.866026, 0, 1, 0, -0.866026, 0, -0.5, 66.7917, -1.25, 67.4058)
@@ -5559,14 +5560,17 @@ shape = SubResource("ConcavePolygonShape3D_v4ew3")
 
 [node name="Target Point" parent="NOT NAVIGATION DUMP NODE/paris_gate" unique_id=472178573 groups=["point"] instance=ExtResource("2_0qql5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 11.25, 0)
+invisible = false
 jump_mult = 1.125
 
 [node name="Target Point2" parent="NOT NAVIGATION DUMP NODE/paris_gate" unique_id=677338367 groups=["point"] instance=ExtResource("2_0qql5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 9, -3.5)
+invisible = false
 jump_mult = 1.125
 
 [node name="Target Point3" parent="NOT NAVIGATION DUMP NODE/paris_gate" unique_id=1931105277 groups=["point"] instance=ExtResource("2_0qql5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 9, 3.5)
+invisible = false
 jump_mult = 1.125
 
 [node name="car 2m12" type="Node3D" parent="NOT NAVIGATION DUMP NODE" unique_id=1568420254]
@@ -6021,9 +6025,6 @@ mesh = SubResource("PlaneMesh_i1ch7")
 transform = Transform3D(-0.0494143, -0.0285294, -0.998371, 0.864615, 0.499185, -0.0570588, 0.5, -0.866025, 1.89483e-08, 1.49341, 0.0818707, 3.84438e-08)
 mesh = SubResource("PlaneMesh_i1ch7")
 
-[node name="Vintage_Lamp_Post3" parent="NOT NAVIGATION DUMP NODE" unique_id=1856669545 instance=ExtResource("84_i1ch7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, -1.96901, 14.25)
-
 [node name="Vintage_Lamp_Post13" parent="NOT NAVIGATION DUMP NODE" unique_id=1524700694 instance=ExtResource("84_i1ch7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0.0309918, -13.25)
 
@@ -6031,7 +6032,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0.0309918, -13.25)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.75, 0.0309922, -1.25)
 
 [node name="Vintage_Lamp_Post5" parent="NOT NAVIGATION DUMP NODE" unique_id=636019285 instance=ExtResource("84_i1ch7")]
-transform = Transform3D(-1, 0, 9.68575e-08, 0, 1, 0, -9.68575e-08, 0, -1, 59.25, 3.03099, 47.5)
+transform = Transform3D(-1, 0, 9.68575e-08, 0, 1, 0, -9.68575e-08, 0, -1, 59.25, 2.8625157, 47.5)
 
 [node name="Vintage_Lamp_Post6" parent="NOT NAVIGATION DUMP NODE" unique_id=81340132 instance=ExtResource("84_i1ch7")]
 transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 71.035736, 0.0309922, 70.76888)
@@ -6391,11 +6392,11 @@ transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -28.3081, 
 respawn_time = 30.0
 
 [node name="Smashable_Table_11" parent="NOT NAVIGATION DUMP NODE" unique_id=539887343 instance=ExtResource("84_sxupi")]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -64.4516, 9.15002, 79.2895)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -64.4516, 9.02502, 79.2895)
 respawn_time = 30.0
 
 [node name="Smashable_Table_12" parent="NOT NAVIGATION DUMP NODE" unique_id=832990908 instance=ExtResource("84_sxupi")]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -61.195, 9.15002, 79.43)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -61.195, 9.02502, 79.43)
 respawn_time = 30.0
 
 [node name="Paris_Floor2" type="Node3D" parent="NOT NAVIGATION DUMP NODE" unique_id=112350142]
@@ -6481,7 +6482,7 @@ transform = Transform3D(-0.0494143, -0.0285294, -0.998371, 0.864615, 0.499185, -
 mesh = SubResource("PlaneMesh_i1ch7")
 
 [node name="paris_window_roof_blue_light4" parent="NOT NAVIGATION DUMP NODE" unique_id=2008363211 instance=ExtResource("62_sos63")]
-transform = Transform3D(-0.905798, 0.013152, -0.423345, 0.057924, 0.746166, -0.0827233, 0.41973, -0.0745893, -0.902184, 46.4463, 5.00635, 15.1682)
+transform = Transform3D(-0.905798, 0.013152, -0.423345, 0.057924, 0.746166, -0.0827233, 0.41973, -0.0745893, -0.902184, 46.796585, 4.98395, 15.005883)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NOT NAVIGATION DUMP NODE/paris_window_roof_blue_light4" unique_id=315443238]
 transform = Transform3D(-0.0494144, 0.0285293, -0.998371, 0.864615, -0.499185, -0.0570588, -0.5, -0.866025, 1.77927e-08, 1.49341, 0.0818707, 3.84438e-08)
@@ -6492,7 +6493,7 @@ transform = Transform3D(-0.0494143, -0.0285294, -0.998371, 0.864615, 0.499185, -
 mesh = SubResource("PlaneMesh_i1ch7")
 
 [node name="paris_window_roof_blue_light5" parent="NOT NAVIGATION DUMP NODE" unique_id=1139864990 instance=ExtResource("62_sos63")]
-transform = Transform3D(-0.497246, -0.0109166, 0.867487, 0.00964473, 0.749778, 0.0223022, -0.867555, 0.0145918, -0.496959, 54.2073, 5.19533, 6.25742)
+transform = Transform3D(-0.497246, -0.0109166, 0.867487, 0.00964473, 0.749778, 0.0223022, -0.867555, 0.0145918, -0.496959, 54.27027, 5.194109, 6.367292)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NOT NAVIGATION DUMP NODE/paris_window_roof_blue_light5" unique_id=909747892]
 transform = Transform3D(-0.0494144, 0.0285293, -0.998371, 0.864615, -0.499185, -0.0570588, -0.5, -0.866025, 1.77927e-08, 1.49341, 0.0818707, 3.84438e-08)
@@ -7948,7 +7949,7 @@ reversed = true
 curve = SubResource("Curve3D_su48b")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Thief Points/POLES/Thief Moves POLE7/Path3D" unique_id=705330789]
-transform = Transform3D(0.8633665, 0.45633695, -0.21500601, -0.45459905, 0.5191213, -0.7236986, -0.21864587, 0.72260237, 0.6556892, 7.0555916, 26.595415, 54.41854)
+transform = Transform3D(0.8633648, 0.45633695, -0.21500601, -0.4545982, 0.5191213, -0.7236986, -0.21864545, 0.72260237, 0.6556892, 7.0555916, 26.595415, 54.41854)
 progress = 4.17492
 loop = false
 
@@ -7961,7 +7962,7 @@ parent = NodePath("../../../..")
 invisible = false
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Thief Points/POLES/Thief Moves POLE7/Path3D" unique_id=479879524]
-transform = Transform3D(0.8634026, 0.45635253, -0.21501553, -0.4546181, 0.51913905, -0.7237307, -0.21865502, 0.7226271, 0.6557182, 7.0555916, 26.595415, 54.41854)
+transform = Transform3D(0.86340106, 0.45635253, -0.21501553, -0.45461726, 0.51913905, -0.7237307, -0.21865462, 0.7226271, 0.6557182, 7.0555916, 26.595415, 54.41854)
 progress = 4.17492
 loop = false
 
@@ -8032,20 +8033,6 @@ player = NodePath("../../../Player_ Sly")
 [node name="Target Point" parent="Thief Points/SWINGS/Hook Swing7" unique_id=346100286 groups=["point"] instance=ExtResource("2_0qql5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0)
 
-[node name="Hook Swing8" parent="Thief Points/SWINGS" unique_id=1221425565 node_paths=PackedStringArray("player") instance=ExtResource("23_27v8m")]
-transform = Transform3D(-0.705145, -0.0192371, 0.708802, -0.0191526, 0.999784, 0.00808063, -0.708804, -0.00787739, -0.705361, -75.2455, 12.7747, -11.4149)
-player = NodePath("../../../Player_ Sly")
-
-[node name="Target Point" parent="Thief Points/SWINGS/Hook Swing8" unique_id=1030880314 groups=["point"] instance=ExtResource("2_0qql5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0)
-
-[node name="Hook Swing9" parent="Thief Points/SWINGS" unique_id=165551056 node_paths=PackedStringArray("player") instance=ExtResource("23_27v8m")]
-transform = Transform3D(-0.705145, -0.0192371, 0.708802, -0.0191526, 0.999784, 0.00808063, -0.708804, -0.00787739, -0.705361, -79.4983, 12.7263, -7.18276)
-player = NodePath("../../../Player_ Sly")
-
-[node name="Target Point" parent="Thief Points/SWINGS/Hook Swing9" unique_id=1379803483 groups=["point"] instance=ExtResource("2_0qql5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0)
-
 [node name="WALL NOTCH" type="Node3D" parent="Thief Points" unique_id=1298143393]
 
 [node name="Wall Notch" type="Node3D" parent="Thief Points/WALL NOTCH" unique_id=150437238 node_paths=PackedStringArray("area3d", "area_col")]
@@ -8080,6 +8067,7 @@ script = ExtResource("11_05247")
 area3d = NodePath("Area3D")
 area_col = NodePath("Area3D/CollisionShape3D")
 area_radius = 2.0
+jump_mult = 2.75
 auto_jump = true
 
 [node name="StandaloneHook" parent="Thief Points/WALL NOTCH/Wall Notch2" unique_id=443585424 instance=ExtResource("79_10mdj")]

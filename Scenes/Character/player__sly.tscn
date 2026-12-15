@@ -16,6 +16,7 @@ _data = [Vector2(-6.5, 10), 0.0, -1.0, 0, 0, Vector2(0, 4.03), -1.0, -0.8, 0, 0,
 point_count = 3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3pa2"]
+height = 1.625
 
 [sub_resource type="SphereMesh" id="SphereMesh_ncpw6"]
 radius = 0.25
@@ -198,7 +199,7 @@ script = ExtResource("1_jucx6")
 jump_mult_curve = SubResource("Curve_jj232")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1955879892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8125, 0)
 shape = SubResource("CapsuleShape3D_r3pa2")
 debug_color = Color(0, 0.595, 0.7, 1)
 
@@ -481,6 +482,7 @@ maxHP = 20
 hp = 20
 get_kb = true
 hurtboxes = [NodePath("Hurtbox")]
+spawn_hurt_particle = true
 
 [node name="Hurtbox" parent="HP Container" unique_id=564718121 instance=ExtResource("5_skok1")]
 

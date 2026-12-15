@@ -6,46 +6,76 @@ extends Node3D
 @export var sneak_vol = 0.0
 @export var chase_vol = 0.0
 
-var main = true
-var sneak = false
-var chase = false
+enum {MAIN, SNEAK, CHASE}
+var current_track = MAIN
+
+var track_selected = false
+
+func _ready() -> void:
+	if Settings.music_on != true:
+		track_main_out(0.0)
+		track_sneak_out(0.0)
+		track_chase_out(0.0)
+		
 
 func _physics_process(delta: float) -> void:
-	if chase == true:
-		track_chase_in()
-		track_sneak_out()
-		track_main_out()
-	elif sneak == true:
-		track_sneak_in()
-		track_main_out()
-		track_chase_out()
-	elif main == true:
-		track_main_in()
-		track_sneak_out()
-		track_chase_out()
+	if Settings.music_on == false:
+		track_main_out(0.0)
+		track_sneak_out(0.0)
+		track_chase_out(0.0)
+		track_selected = false
+	#else:
+	#	if current_track == CHASE:
+	#		if track_chase.volume_db < -50:
+	#			track_selected = false
+	#	if current_track == SNEAK:
+	#		if track_sneak.volume_db < -50:
+	#			track_selected = false
+	#	if current_track == MAIN:
+	#		if track_main.volume_db < -50:
+	#			track_selected = false
+	#	
+	#	if track_selected == false:
+	#		track_main_in()
 
-func track_main_out():
-	main = false
+	match current_track:
+		CHASE:
+			track_chase_in()
+			track_sneak_out(5.0)
+			track_main_out(5.0)
+		SNEAK:
+			track_sneak_in()
+			track_main_out(5.0)
+			track_chase_out(5.0)
+		MAIN:
+			track_main_in()
+			track_sneak_out(5.0)
+			track_chase_out(5.0)
+
+func track_main_out(time = 5.0):
 	var tween = create_tween()
-	tween.tween_property(track_main, "volume_db", -80.0, 5.0)
-func track_sneak_out():
-	sneak = false
+	tween.tween_property(track_main, "volume_db", -80.0, time)
+func track_sneak_out(time = 5.0):
 	var tween = create_tween()
-	tween.tween_property(track_sneak, "volume_db", -80.0, 5.0)
-func track_chase_out():
-	chase = false
+	tween.tween_property(track_sneak, "volume_db", -80.0, time)
+func track_chase_out(time = 5.0):
 	var tween = create_tween()
-	tween.tween_property(track_chase, "volume_db", -80.0, 5.0)
+	tween.tween_property(track_chase, "volume_db", -80.0, time)
 
 func track_main_in():
-	main = true
+	current_track = MAIN
 	var tween = create_tween()
-	tween.tween_property(track_main, "volume_db", 0.0, 0.5)
+	if Settings.music_on == true:
+		tween.tween_property(track_main, "volume_db", -5.0, 0.5)
+		track_selected = true
 func track_sneak_in():
-	sneak = true
+	current_track = SNEAK
 	var tween = create_tween()
-	tween.tween_property(track_sneak, "volume_db", 0.0, 0.5)
+	if Settings.music_on == true:
+		tween.tween_property(track_sneak, "volume_db", 0.0, 0.5)
+		track_selected = true
 func track_chase_in():
-	chase = true
+	current_track = CHASE
 	var tween = create_tween()
-	tween.tween_property(track_chase, "volume_db", 0.0, 0.5)
+	if Settings.music_on == true:
+		tween.tween_property(track_chase, "volume_db", 0.0, 0.5)

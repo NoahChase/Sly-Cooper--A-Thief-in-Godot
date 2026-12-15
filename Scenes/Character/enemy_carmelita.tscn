@@ -115,6 +115,7 @@ maxHP = 20
 hp = 20
 damage_flash_time = 1.0
 hurtboxes = [NodePath("Hurtbox")]
+spawn_hurt_particle = true
 
 [node name="Hurtbox" parent="HP Container" unique_id=1456746421 instance=ExtResource("5_nx177")]
 

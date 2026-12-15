@@ -11,10 +11,12 @@ func _ready() -> void:
 	change_screen(PAUSE)
 	visible = false
 
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_released("triangle"):
-		#if screen == PAUSE:
-			#_on_resume_button_pressed()
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("triangle"):
+		if screen == PAUSE:
+			_on_resume_button_pressed()
+		else:
+			change_screen(PAUSE)
 
 func change_screen(menu):
 	screen = menu
@@ -66,3 +68,11 @@ func _on_upgrades_button_pressed() -> void:
 
 func _on_upgrades_menu_main_manu_pressed() -> void:
 	change_screen(PAUSE)
+
+
+func _on_controls_menu_return_button() -> void:
+	change_screen(PAUSE)
+
+
+func _on_controls_button_pressed() -> void:
+	change_screen(CONTROLS)

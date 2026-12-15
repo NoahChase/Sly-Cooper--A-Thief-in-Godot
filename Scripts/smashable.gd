@@ -20,7 +20,6 @@ func _on_respawn_timer_timeout() -> void:
 		if ray.is_colliding():
 			$"Respawn Timer".start(respawn_time)
 			return
-	
 	for mesh in mesh_ins:
 		mesh.visible = true
 	for col in mesh_col:

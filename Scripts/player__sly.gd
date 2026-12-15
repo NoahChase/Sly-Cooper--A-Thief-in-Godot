@@ -675,10 +675,10 @@ func _input(event: InputEvent) -> void:
 		#pause.connect(Callable(pause_menu, "_on_pause"))
 		pause.emit() # open pause menu, move this to ui controller or gui, something else
 	
-	# Debug super jump
-	if Input.is_action_just_pressed("lalt"):
-		if $"Jump Input Buffer".is_stopped():
-			velocity.y += JUMP_VELOCITY * 2
+	## Debug super jump
+	#if Input.is_action_just_pressed("lalt"):
+	#	if $"Jump Input Buffer".is_stopped():
+	#		velocity.y += JUMP_VELOCITY * 2
 	
 	## Handle jump.
 	#if Input.is_action_just_pressed("ui_accept"):
@@ -752,9 +752,9 @@ func use_mega_jump():
 	if state == FLOOR:
 		temp_sly.sound_jump = true
 		if sprinting:
-			velocity.y = 10
+			velocity.y = 12
 		else:
-			velocity.y = 14
+			velocity.y = 16
 		did_mega_jump = true
 		manual_move_cam = true
 

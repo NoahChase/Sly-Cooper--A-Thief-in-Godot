@@ -18,9 +18,9 @@ func _physics_process(delta: float) -> void:
 		global_rotation.y = lerp_angle(global_rotation.y,$"Look At Node".global_rotation.y,0.0075)
 		global_rotation.x = lerp_angle(global_rotation.x,$"Look At Node".global_rotation.x,0.0015)
 		global_rotation.z = lerp_angle(global_rotation.z,$"Look At Node".global_rotation.z,0.0015)
-		motor_speed = lerp(motor_speed, 0.05, 0.0075)
+		motor_speed = lerp(motor_speed, 0.05, 0.01)
 	else:
-		motor_speed = lerp(motor_speed, 0.0, 0.0075)
+		motor_speed = lerp(motor_speed, 0.0, 0.01)
 	motor.rotation.y += motor_speed
 	
 	if Update.count == 2:

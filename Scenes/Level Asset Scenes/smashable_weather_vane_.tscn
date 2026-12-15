@@ -53,6 +53,7 @@ mesh_ins = [NodePath("WeatherVane2/WeatherVane")]
 mesh_col = [NodePath("WeatherVane2/WeatherVane/StaticBody3D/CollisionShape3D")]
 coin_drop = NodePath("drop_item_scene")
 hp_container = NodePath("HP Container")
+respawn_time = 1.0
 
 [node name="drop_item_scene" parent="." unique_id=870219294 instance=ExtResource("2_4tpaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
